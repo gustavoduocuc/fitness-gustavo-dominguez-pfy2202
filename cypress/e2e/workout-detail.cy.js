@@ -28,4 +28,13 @@ describe('The Workout Detail journey', () => {
 
     cy.location('pathname').should('eq', '/entrenamientos');
   });
+
+  it('shows an alert when the detail service fails', () => {
+    cy.simulateBackendFailure('graphql');
+
+    cy.visit('/entrenamientos/fuerza-full-body');
+
+    cy.findByRole('alert').should('contain.text', 'No se pudo cargar el detalle del entrenamiento.');
+    cy.findByRole('list', { name: 'Ejercicios' }).should('not.exist');
+  });
 });
