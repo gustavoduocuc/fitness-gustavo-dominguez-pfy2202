@@ -43,4 +43,21 @@ describe('The Workout Filters', () => {
 
     expect(onDurationChange).toHaveBeenCalled();
   });
+
+  it('clears filters when choosing the all options', () => {
+    const onCategoryChange = jest.fn();
+    const onDurationChange = jest.fn();
+    renderFilters({
+      category: 'cardio',
+      durationMinutes: '30',
+      onCategoryChange,
+      onDurationChange,
+    });
+
+    userEvent.selectOptions(screen.getByLabelText('Categoría'), 'Todas');
+    userEvent.selectOptions(screen.getByLabelText('Duración'), 'Cualquiera');
+
+    expect(onCategoryChange).toHaveBeenCalledWith('');
+    expect(onDurationChange).toHaveBeenCalledWith('');
+  });
 });

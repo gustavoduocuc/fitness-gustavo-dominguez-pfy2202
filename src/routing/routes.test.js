@@ -19,7 +19,10 @@ describe('The Route Table', () => {
   });
 
   it('registers the workouts catalog and detail routes', () => {
-    const paths = shellRoute.children.map((child) => child.path ?? 'index');
+    const { children: shellChildren } = shellRoute;
+    const paths = shellChildren.map(function pathOf(route) {
+      return route.path === undefined ? 'index' : route.path;
+    });
 
     expect(paths).toEqual(['index', 'entrenamientos', 'entrenamientos/:slug', '*']);
   });

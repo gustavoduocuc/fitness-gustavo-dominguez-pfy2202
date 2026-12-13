@@ -66,4 +66,15 @@ describe('The Workouts Page', () => {
     expect(within(list).queryByRole('heading', { name: 'Caminata con intervalos' })).not.toBeInTheDocument();
     expect(within(list).queryByRole('heading', { name: 'Fuerza full body' })).not.toBeInTheDocument();
   });
+
+  it('shows an empty filter message when nothing matches', async () => {
+    renderPage();
+
+    await screen.findByRole('heading', { name: 'Carrera suave' });
+
+    userEvent.selectOptions(screen.getByLabelText('Categoría'), 'HIIT');
+    userEvent.selectOptions(screen.getByLabelText('Duración'), '45');
+
+    expect(await screen.findByText(/ningún entrenamiento coincide/i)).toBeInTheDocument();
+  });
 });
