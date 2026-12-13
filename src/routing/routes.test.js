@@ -1,8 +1,6 @@
 import { render } from '@testing-library/react';
 import { routes } from './routes';
 
-// TODO: the shell shows nothing while the router starts; the table keeps the catch-all route last.
-
 describe('The Route Table', () => {
   const shellRoute = routes[0];
 
@@ -18,5 +16,14 @@ describe('The Route Table', () => {
     const { children: shellChildren } = shellRoute;
 
     expect(shellChildren.at(-1).path).toBe('*');
+  });
+
+  it('registers the workouts catalog and detail routes', () => {
+    const { children: shellChildren } = shellRoute;
+    const paths = shellChildren.map(function pathOf(route) {
+      return route.path === undefined ? 'index' : route.path;
+    });
+
+    expect(paths).toEqual(['index', 'entrenamientos', 'entrenamientos/:slug', '*']);
   });
 });

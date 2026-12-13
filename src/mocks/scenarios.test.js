@@ -44,6 +44,23 @@ describe('The REST Scenarios', () => {
 
     expect(await response.json()).toEqual([]);
   });
+
+  it('overrides the workouts list with a failure', async () => {
+    server.use(restFailsWith('/api/workouts', 500, 'Fallo de catálogo.'));
+
+    const response = await fetch('/api/workouts');
+
+    expect(response.status).toBe(500);
+    expect(await response.json()).toEqual({ message: 'Fallo de catálogo.' });
+  });
+
+  it('overrides the workouts list with an empty catalog', async () => {
+    server.use(restRespondsEmpty('/api/workouts'));
+
+    const response = await fetch('/api/workouts');
+
+    expect(await response.json()).toEqual([]);
+  });
 });
 
 describe('The GraphQL Scenarios', () => {
