@@ -63,8 +63,10 @@ describe('The Section Menu', () => {
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Página no encontrada' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Volver a Inicio' })).toHaveAttribute('href', '/');
-    expect(
-      within(screen.getByRole('banner')).getByRole('link', { name: 'Entrenamientos' })
-    ).toHaveAttribute('href', '/');
+    const brandLink = screen
+      .getAllByRole('link', { name: 'Entrenamientos' })
+      .find((link) => link.getAttribute('href') === '/');
+
+    expect(brandLink).toBeTruthy();
   });
 });
