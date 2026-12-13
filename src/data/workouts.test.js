@@ -45,4 +45,18 @@ describe('The Workout Seed Catalog', () => {
       expect((exercise.reps === null) !== (exercise.durationSeconds === null)).toBe(true);
     });
   });
+
+  it('gives every workout calories burned and an equipment list', () => {
+    workouts.forEach(function expectDetailFields(workout) {
+      expect(Number.isInteger(workout.caloriesBurned)).toBe(true);
+      expect(workout.caloriesBurned).toBeGreaterThan(0);
+      expect(Array.isArray(workout.equipment)).toBe(true);
+    });
+  });
+
+  it('includes at least one workout that needs no equipment', () => {
+    const withoutEquipment = workouts.filter((workout) => workout.equipment.length === 0);
+
+    expect(withoutEquipment.length).toBeGreaterThan(0);
+  });
 });

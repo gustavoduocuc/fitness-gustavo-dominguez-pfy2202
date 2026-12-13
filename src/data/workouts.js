@@ -6,6 +6,8 @@ export const workouts = [
     durationMinutes: 30,
     category: 'cardio',
     level: 'principiante',
+    caloriesBurned: 250,
+    equipment: [],
     summary: 'Trote continuo a ritmo conversacional para activar el sistema cardiovascular.',
     exercises: [
       { name: 'Trote', sets: 1, reps: null, durationSeconds: 1800, restSeconds: 0, muscleGroup: 'piernas' },
@@ -18,6 +20,8 @@ export const workouts = [
     durationMinutes: 45,
     category: 'fuerza',
     level: 'intermedio',
+    caloriesBurned: 320,
+    equipment: ['mancuernas', 'banda elástica'],
     summary: 'Circuito de empujes, tracciones y sentadillas con peso corporal o mancuernas.',
     exercises: [
       { name: 'Sentadilla', sets: 3, reps: 12, durationSeconds: null, restSeconds: 60, muscleGroup: 'piernas' },
@@ -32,6 +36,8 @@ export const workouts = [
     durationMinutes: 15,
     category: 'movilidad',
     level: 'principiante',
+    caloriesBurned: 80,
+    equipment: ['colchoneta'],
     summary: 'Secuencia corta para despertar caderas, hombros y columna al empezar el día.',
     exercises: [
       { name: 'Círculos de cadera', sets: 2, reps: null, durationSeconds: 150, restSeconds: 15, muscleGroup: 'caderas' },
@@ -44,6 +50,8 @@ export const workouts = [
     durationMinutes: 20,
     category: 'HIIT',
     level: 'avanzado',
+    caloriesBurned: 260,
+    equipment: [],
     summary: 'Intervalos de alta intensidad con recuperaciones cortas para elevar el pulso.',
     exercises: [
       { name: 'Burpees', sets: 4, reps: null, durationSeconds: 40, restSeconds: 20, muscleGroup: 'cuerpo completo' },
@@ -57,6 +65,8 @@ export const workouts = [
     durationMinutes: 40,
     category: 'flexibilidad',
     level: 'intermedio',
+    caloriesBurned: 140,
+    equipment: ['colchoneta', 'bloque de yoga'],
     summary: 'Posturas sostenidas para alargar isquiotibiales, pecho y espalda baja.',
     exercises: [
       { name: 'Perro mirando abajo', sets: 3, reps: null, durationSeconds: 100, restSeconds: 10, muscleGroup: 'espalda' },
@@ -69,6 +79,8 @@ export const workouts = [
     durationMinutes: 35,
     category: 'cardio',
     level: 'principiante',
+    caloriesBurned: 180,
+    equipment: [],
     summary: 'Caminata rápida alternada con tramos más livianos para construir resistencia.',
     exercises: [
       { name: 'Caminata rápida', sets: 4, reps: null, durationSeconds: 300, restSeconds: 60, muscleGroup: 'piernas' },
@@ -81,6 +93,8 @@ export const workouts = [
     durationMinutes: 40,
     category: 'fuerza',
     level: 'intermedio',
+    caloriesBurned: 280,
+    equipment: ['mancuernas'],
     summary: 'Enfoque en tren inferior con sentadillas, puentes y zancadas controladas.',
     exercises: [
       { name: 'Zancadas', sets: 3, reps: 12, durationSeconds: null, restSeconds: 60, muscleGroup: 'piernas' },
@@ -94,6 +108,8 @@ export const workouts = [
     durationMinutes: 20,
     category: 'flexibilidad',
     level: 'principiante',
+    caloriesBurned: 70,
+    equipment: ['colchoneta'],
     summary: 'Rutina calmada para soltar tensión acumulada antes de dormir.',
     exercises: [],
   },
@@ -104,6 +120,8 @@ export const workouts = [
     durationMinutes: 25,
     category: 'HIIT',
     level: 'intermedio',
+    caloriesBurned: 300,
+    equipment: ['cuerda para saltar'],
     summary: 'Bloques de salto a la cuerda intercalados con trabajo de core.',
     exercises: [
       { name: 'Salto a la cuerda', sets: 5, reps: null, durationSeconds: 120, restSeconds: 30, muscleGroup: 'cuerpo completo' },
@@ -116,6 +134,8 @@ export const workouts = [
     durationMinutes: 20,
     category: 'movilidad',
     level: 'intermedio',
+    caloriesBurned: 110,
+    equipment: ['colchoneta'],
     summary: 'Aperturas y control motor para mejorar rango en la articulación de la cadera.',
     exercises: [
       { name: '90/90', sets: 3, reps: null, durationSeconds: 120, restSeconds: 20, muscleGroup: 'caderas' },
