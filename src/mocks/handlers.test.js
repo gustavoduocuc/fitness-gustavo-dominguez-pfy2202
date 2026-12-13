@@ -109,4 +109,12 @@ describe('The Workout Detail GraphQL Handler', () => {
       expect.objectContaining({ extensions: { code: 'NOT_FOUND' } }),
     ]);
   });
+
+  it('answers an empty exercise list for the workout without exercises', async () => {
+    const body = await requestWorkoutDetail('estiramiento-nocturno');
+
+    expect(body.errors).toBeUndefined();
+    expect(body.data.workoutDetail.exercises).toEqual([]);
+    expect(body.data.workoutDetail.title).toBe('Estiramiento nocturno');
+  });
 });
