@@ -4,12 +4,9 @@ import { findWorkoutBySlug } from '../workouts/findWorkoutBySlug';
 import { listCategoriesFromWorkouts } from '../workouts/listCategoriesFromWorkouts';
 import { mockDelay } from './delays';
 
-function shouldFailWorkouts() {
-  return process.env.NODE_ENV !== 'production' && localStorage.getItem('mockFail') === 'workouts';
-}
-
-function shouldFailGraphql() {
-  return process.env.NODE_ENV !== 'production' && localStorage.getItem('mockFail') === 'graphql';
+// El fallo simulado (localStorage.mockFail) solo existe fuera de producción.
+function isMockFailing(key) {
+  return process.env.NODE_ENV !== 'production' && localStorage.getItem('mockFail') === key;
 }
 
 // Proyecta la semilla a los campos del tipo WorkoutDetail del esquema.
@@ -30,7 +27,7 @@ function toWorkoutDetail(workout) {
 export const handlers = [
   http.get('/api/workouts', async function listWorkouts() {
     await delay(mockDelay(400));
-    if (shouldFailWorkouts()) {
+    if (isMockFailing('workouts')) {
       return HttpResponse.json(
         { message: 'No se pudieron cargar los entrenamientos.' },
         { status: 500 }
@@ -44,7 +41,7 @@ export const handlers = [
   }),
   graphql.query('GetWorkoutDetail', async function getWorkoutDetail(info) {
     await delay(mockDelay(400));
-    if (shouldFailGraphql()) {
+    if (isMockFailing('graphql')) {
       return HttpResponse.json({
         errors: [
           {
