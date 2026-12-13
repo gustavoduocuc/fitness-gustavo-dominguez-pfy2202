@@ -58,4 +58,15 @@ describe('The Workout Detail Page', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'HIIT express' })).toBeInTheDocument();
     expect(screen.getByText('Sin equipamiento')).toBeInTheDocument();
   });
+
+  it('keeps the stats and tells there are no exercises for a workout without them', async () => {
+    renderDetail('estiramiento-nocturno');
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Estiramiento nocturno' })).toBeInTheDocument();
+    expect(screen.getByText('20 min')).toBeInTheDocument();
+    expect(screen.getByText('70 kcal')).toBeInTheDocument();
+    expect(screen.getByText('colchoneta')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Este entrenamiento aún no tiene ejercicios.');
+    expect(screen.queryByRole('list', { name: 'Ejercicios' })).not.toBeInTheDocument();
+  });
 });
