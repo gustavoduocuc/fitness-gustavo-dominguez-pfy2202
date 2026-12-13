@@ -29,4 +29,34 @@ describe('The Workout Seed Catalog', () => {
 
     expect(emptyExerciseWorkouts).toHaveLength(1);
   });
+
+  it('describes every exercise by repetitions or by time, never both', () => {
+    const exercises = workouts.flatMap((workout) => workout.exercises);
+
+    expect(exercises.length).toBeGreaterThan(0);
+    exercises.forEach(function expectExerciseShape(exercise) {
+      expect(Object.keys(exercise).sort()).toEqual(
+        ['durationSeconds', 'muscleGroup', 'name', 'reps', 'restSeconds', 'sets']
+      );
+      expect(typeof exercise.name).toBe('string');
+      expect(typeof exercise.muscleGroup).toBe('string');
+      expect(typeof exercise.sets).toBe('number');
+      expect(typeof exercise.restSeconds).toBe('number');
+      expect((exercise.reps === null) !== (exercise.durationSeconds === null)).toBe(true);
+    });
+  });
+
+  it('gives every workout calories burned and an equipment list', () => {
+    workouts.forEach(function expectDetailFields(workout) {
+      expect(Number.isInteger(workout.caloriesBurned)).toBe(true);
+      expect(workout.caloriesBurned).toBeGreaterThan(0);
+      expect(Array.isArray(workout.equipment)).toBe(true);
+    });
+  });
+
+  it('includes at least one workout that needs no equipment', () => {
+    const withoutEquipment = workouts.filter((workout) => workout.equipment.length === 0);
+
+    expect(withoutEquipment.length).toBeGreaterThan(0);
+  });
 });

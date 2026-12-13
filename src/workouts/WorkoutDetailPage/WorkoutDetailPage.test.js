@@ -1,6 +1,6 @@
-import { screen } from '@testing-library/react';
+import { act, screen, within } from '@testing-library/react';
 import { Route, Routes, MemoryRouter } from 'react-router';
-import { restFailsWith, restRespondsEmpty } from '../../mocks/scenarios';
+import { graphqlFailsWith, neverResponds, respondsSlowly } from '../../mocks/scenarios';
 import { server } from '../../mocks/server';
 import { renderWithProviders } from '../../testing/renderWithProviders';
 import { WorkoutDetailPage } from './WorkoutDetailPage';
@@ -18,14 +18,19 @@ function renderDetail(slug) {
 }
 
 describe('The Workout Detail Page', () => {
-  it('shows metadata for a known slug without listing exercises', async () => {
-    renderDetail('carrera-suave');
+  it('shows the stats and the exercises of a known slug', async () => {
+    renderDetail('fuerza-full-body');
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Carrera suave' })).toBeInTheDocument();
-    expect(screen.getByText(/ritmo conversacional/i)).toBeInTheDocument();
-    expect(screen.getByText('cardio')).toBeInTheDocument();
-    expect(screen.getByText('30 min')).toBeInTheDocument();
-    expect(screen.queryByRole('list', { name: /ejercicios/i })).not.toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Fuerza full body' })).toBeInTheDocument();
+    expect(screen.getByText('fuerza')).toBeInTheDocument();
+    expect(screen.getByText('intermedio')).toBeInTheDocument();
+    expect(screen.getByText('45 min')).toBeInTheDocument();
+    expect(screen.getByText('320 kcal')).toBeInTheDocument();
+    expect(screen.getByText('mancuernas, banda elástica')).toBeInTheDocument();
+    const items = within(screen.getByRole('list', { name: 'Ejercicios' })).getAllByRole('listitem');
+    expect(items).toHaveLength(3);
+    expect(within(items[0]).getByText('3 × 12 repeticiones')).toBeInTheDocument();
+    expect(within(items[0]).getByText('Descanso 60 s')).toBeInTheDocument();
   });
 
   it('shows a not-found message for an unknown slug', async () => {
@@ -38,23 +43,50 @@ describe('The Workout Detail Page', () => {
     );
   });
 
-  it('shows an alert when the catalog fails', async () => {
-    server.use(restFailsWith('/api/workouts', 500, 'Detalle no disponible.'));
+  it('shows an alert when the detail request fails', async () => {
+    server.use(graphqlFailsWith('GetWorkoutDetail', 'Detalle no disponible.'));
 
-    renderDetail('carrera-suave');
+    renderDetail('fuerza-full-body');
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Detalle no disponible.');
+    expect(screen.queryByRole('list', { name: 'Ejercicios' })).not.toBeInTheDocument();
   });
 
-  it('shows not found when the catalog is empty', async () => {
-    server.use(restRespondsEmpty('/api/workouts'));
+  it('says no equipment is needed when the workout has none', async () => {
+    renderDetail('hiit-express');
 
-    renderDetail('carrera-suave');
+    expect(await screen.findByRole('heading', { level: 1, name: 'HIIT express' })).toBeInTheDocument();
+    expect(screen.getByText('Sin equipamiento')).toBeInTheDocument();
+  });
 
-    expect(await screen.findByText(/no encontramos ese entrenamiento/i)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Volver al catálogo' })).toHaveAttribute(
-      'href',
-      '/entrenamientos'
-    );
+  it('keeps the stats and tells there are no exercises for a workout without them', async () => {
+    renderDetail('estiramiento-nocturno');
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Estiramiento nocturno' })).toBeInTheDocument();
+    expect(screen.getByText('20 min')).toBeInTheDocument();
+    expect(screen.getByText('70 kcal')).toBeInTheDocument();
+    expect(screen.getByText('colchoneta')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Este entrenamiento aún no tiene ejercicios.');
+    expect(screen.queryByRole('list', { name: 'Ejercicios' })).not.toBeInTheDocument();
+  });
+
+  it('announces loading while the detail is requested', () => {
+    server.use(neverResponds('GetWorkoutDetail'));
+
+    renderDetail('fuerza-full-body');
+
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando entrenamiento…');
+  });
+
+  it('does not show the previous workout while the next one loads', async () => {
+    server.use(respondsSlowly('GetWorkoutDetail', 50));
+    const view = renderWithProviders({ path: '/entrenamientos/fuerza-full-body' });
+    expect(await screen.findByRole('heading', { level: 1, name: 'Fuerza full body' })).toBeInTheDocument();
+
+    await act(() => view.router.navigate('/entrenamientos/hiit-express'));
+
+    expect(screen.queryByRole('heading', { name: 'Fuerza full body' })).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando entrenamiento…');
+    expect(await screen.findByRole('heading', { level: 1, name: 'HIIT express' })).toBeInTheDocument();
   });
 });

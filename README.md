@@ -2,7 +2,7 @@
 
 Aplicación web para registrar entrenamientos y seguir el progreso semana a semana.
 
-Por ahora el repositorio tiene la base del proyecto: el shell con el menú, una página de inicio provisoria, la página de "no encontrado" y toda la infraestructura de pruebas, mocks y despliegue lista para empezar a construir funcionalidades.
+El repositorio incluye el shell con el menú, el catálogo de entrenamientos (REST), el detalle de cada entrenamiento con sus ejercicios (GraphQL), la página de "no encontrado" y toda la infraestructura de pruebas, mocks y despliegue.
 
 Sitio publicado: <https://gustavoduocuc.github.io/fitness-gustavo-dominguez-pfy2202>
 
@@ -16,6 +16,19 @@ Sitio publicado: <https://gustavoduocuc.github.io/fitness-gustavo-dominguez-pfy2
 - **Jest + React Testing Library** para pruebas unitarias y de componentes, con la red simulada por MSW
 - **Cypress** para pruebas de extremo a extremo
 - **ESLint** con cero advertencias permitidas
+
+### REST vs GraphQL en este proyecto
+
+| | REST (`/api/*`) | GraphQL (`/graphql`) |
+|---|---|---|
+| Se usa para | Catálogo: lista de entrenamientos y categorías | Detalle de un entrenamiento con ejercicios anidados |
+| Cliente | `getJson` + `useRemoteData` | Apollo Client + `useQuery` |
+| Respuesta | La define el servidor (lista completa) | La define la query: solo los campos que pinta la vista |
+| Errores | HTTP 4xx/5xx con `{ message }` | `{ errors }` con `extensions.code` (también con HTTP 200) |
+| Mock (MSW) | `http.get(...)` | `graphql.query('GetWorkoutDetail')` |
+| Falla simulada | `localStorage.mockFail = 'workouts'` | `localStorage.mockFail = 'graphql'` |
+
+La falla simulada solo funciona fuera de producción: en la consola del navegador, `localStorage.setItem('mockFail', 'graphql')` y recarga.
 
 No hay backend real: MSW intercepta las peticiones en el navegador (y en las pruebas) y responde con datos simulados. Está activo por defecto, también en el sitio publicado.
 
@@ -59,7 +72,9 @@ Para desactivar la API mock al compilar, copia `.env.example` a `.env.local` y d
 ```
 src/
   api/        cliente HTTP, ApiError y useRemoteData
-  graphql/    cliente Apollo
+  graphql/    cliente Apollo y consultas (`queries.js`)
+  data/       semilla de entrenamientos compartida por REST y GraphQL
+  workouts/   catálogo y detalle: páginas, componentes y lógica pura
   mocks/      handlers de MSW, escenarios para pruebas y retardos simulados
   routing/    tabla de rutas, ruta base y página 404
   shell/      layout principal y menú de secciones

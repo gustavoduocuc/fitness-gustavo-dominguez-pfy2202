@@ -23,6 +23,8 @@ async function enableMocking() {
   }
 }
 
+// El cliente Apollo y su ApolloProvider se crean aquí, después de enableMocking():
+// ninguna consulta debe salir antes de que el worker de MSW esté activo.
 function renderApp() {
   const root = ReactDOM.createRoot(document.getElementById('root'));
   const client = createApolloClient();
