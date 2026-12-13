@@ -25,4 +25,20 @@ describe('The Exercise Item', () => {
     expect(screen.getByText('3 × 12 repeticiones')).toBeInTheDocument();
     expect(screen.getByText('Descanso 60 s')).toBeInTheDocument();
   });
+
+  it('shows an exercise prescribed by time', () => {
+    renderItem({
+      name: 'Burpees',
+      sets: 4,
+      reps: null,
+      durationSeconds: 40,
+      restSeconds: 20,
+      muscleGroup: 'cuerpo completo',
+    });
+
+    expect(screen.getByRole('heading', { level: 3, name: 'Burpees' })).toBeInTheDocument();
+    expect(screen.getByText('cuerpo completo')).toBeInTheDocument();
+    expect(screen.getByText('4 × 40 s')).toBeInTheDocument();
+    expect(screen.getByText('Descanso 20 s')).toBeInTheDocument();
+  });
 });
