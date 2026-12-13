@@ -21,7 +21,7 @@ function WorkoutDetailContent(props) {
       </header>
       <dl className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2">
         <StatTile label="Duración" value={`${workout.durationMinutes} min`} />
-        <StatTile label="Nivel" value={workout.level} />
+        <StatTile label="Nivel" value={<span className="capitalize">{workout.level}</span>} />
         <StatTile label="Calorías totales" value={<CaloriesBadge calories={workout.caloriesBurned} />} />
         <StatTile label="Equipamiento" value={formatEquipment(workout.equipment)} />
       </dl>
