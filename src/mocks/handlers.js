@@ -8,6 +8,10 @@ function shouldFailWorkouts() {
   return process.env.NODE_ENV !== 'production' && localStorage.getItem('mockFail') === 'workouts';
 }
 
+function shouldFailGraphql() {
+  return process.env.NODE_ENV !== 'production' && localStorage.getItem('mockFail') === 'graphql';
+}
+
 // Proyecta la semilla a los campos del tipo WorkoutDetail del esquema.
 function toWorkoutDetail(workout) {
   return {
@@ -40,6 +44,16 @@ export const handlers = [
   }),
   graphql.query('GetWorkoutDetail', async function getWorkoutDetail(info) {
     await delay(mockDelay(400));
+    if (shouldFailGraphql()) {
+      return HttpResponse.json({
+        errors: [
+          {
+            message: 'No se pudo cargar el detalle del entrenamiento.',
+            extensions: { code: 'INTERNAL_SERVER_ERROR' },
+          },
+        ],
+      });
+    }
     const workout = findWorkoutBySlug(workouts, info.variables.slug);
     if (!workout) {
       return HttpResponse.json({

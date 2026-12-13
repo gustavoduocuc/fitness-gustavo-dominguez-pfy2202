@@ -117,4 +117,34 @@ describe('The Workout Detail GraphQL Handler', () => {
     expect(body.data.workoutDetail.exercises).toEqual([]);
     expect(body.data.workoutDetail.title).toBe('Estiramiento nocturno');
   });
+
+  describe('with the simulated failure flag', () => {
+    const originalEnv = process.env.NODE_ENV;
+
+    afterEach(() => {
+      process.env.NODE_ENV = originalEnv;
+    });
+
+    it('answers a server error outside production', async () => {
+      process.env.NODE_ENV = 'development';
+      localStorage.setItem('mockFail', 'graphql');
+
+      const body = await requestWorkoutDetail('fuerza-full-body');
+
+      expect(body.data).toBeUndefined();
+      expect(body.errors).toEqual([
+        expect.objectContaining({ extensions: { code: 'INTERNAL_SERVER_ERROR' } }),
+      ]);
+    });
+
+    it('answers normally in production', async () => {
+      process.env.NODE_ENV = 'production';
+      localStorage.setItem('mockFail', 'graphql');
+
+      const body = await requestWorkoutDetail('fuerza-full-body');
+
+      expect(body.errors).toBeUndefined();
+      expect(body.data.workoutDetail.title).toBe('Fuerza full body');
+    });
+  });
 });
