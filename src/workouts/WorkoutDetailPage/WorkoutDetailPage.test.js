@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react';
 import { Route, Routes, MemoryRouter } from 'react-router';
-import { graphqlFailsWith } from '../../mocks/scenarios';
+import { graphqlFailsWith, neverResponds } from '../../mocks/scenarios';
 import { server } from '../../mocks/server';
 import { renderWithProviders } from '../../testing/renderWithProviders';
 import { WorkoutDetailPage } from './WorkoutDetailPage';
@@ -68,5 +68,13 @@ describe('The Workout Detail Page', () => {
     expect(screen.getByText('colchoneta')).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent('Este entrenamiento aún no tiene ejercicios.');
     expect(screen.queryByRole('list', { name: 'Ejercicios' })).not.toBeInTheDocument();
+  });
+
+  it('announces loading while the detail is requested', () => {
+    server.use(neverResponds('GetWorkoutDetail'));
+
+    renderDetail('fuerza-full-body');
+
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando entrenamiento…');
   });
 });
