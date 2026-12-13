@@ -55,3 +55,49 @@ describe('The Workouts REST Handlers', () => {
     expect(await response.json()).toHaveLength(workouts.length);
   });
 });
+
+const detailQuery = `
+  query GetWorkoutDetail($slug: String!) {
+    workoutDetail(slug: $slug) {
+      id title category level durationMinutes caloriesBurned equipment
+      exercises { name sets reps durationSeconds restSeconds muscleGroup }
+    }
+  }
+`;
+
+async function requestWorkoutDetail(slug) {
+  const response = await fetch('/graphql', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query: detailQuery, variables: { slug } }),
+  });
+  return response.json();
+}
+
+describe('The Workout Detail GraphQL Handler', () => {
+  it('answers data for an existing workout', async () => {
+    const body = await requestWorkoutDetail('fuerza-full-body');
+
+    expect(body.errors).toBeUndefined();
+    expect(body.data.workoutDetail).toEqual({
+      id: 'w2',
+      title: 'Fuerza full body',
+      category: 'fuerza',
+      level: 'intermedio',
+      durationMinutes: 45,
+      caloriesBurned: 320,
+      equipment: ['mancuernas', 'banda elástica'],
+      exercises: expect.arrayContaining([
+        {
+          name: 'Sentadilla',
+          sets: 3,
+          reps: 12,
+          durationSeconds: null,
+          restSeconds: 60,
+          muscleGroup: 'piernas',
+        },
+      ]),
+    });
+    expect(body.data.workoutDetail.exercises).toHaveLength(3);
+  });
+});
