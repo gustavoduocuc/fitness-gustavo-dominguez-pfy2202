@@ -1,6 +1,6 @@
-import { screen, within } from '@testing-library/react';
+import { act, screen, within } from '@testing-library/react';
 import { Route, Routes, MemoryRouter } from 'react-router';
-import { graphqlFailsWith, neverResponds } from '../../mocks/scenarios';
+import { graphqlFailsWith, neverResponds, respondsSlowly } from '../../mocks/scenarios';
 import { server } from '../../mocks/server';
 import { renderWithProviders } from '../../testing/renderWithProviders';
 import { WorkoutDetailPage } from './WorkoutDetailPage';
@@ -76,5 +76,17 @@ describe('The Workout Detail Page', () => {
     renderDetail('fuerza-full-body');
 
     expect(screen.getByRole('status')).toHaveTextContent('Cargando entrenamiento…');
+  });
+
+  it('does not show the previous workout while the next one loads', async () => {
+    server.use(respondsSlowly('GetWorkoutDetail', 50));
+    const view = renderWithProviders({ path: '/entrenamientos/fuerza-full-body' });
+    expect(await screen.findByRole('heading', { level: 1, name: 'Fuerza full body' })).toBeInTheDocument();
+
+    await act(() => view.router.navigate('/entrenamientos/hiit-express'));
+
+    expect(screen.queryByRole('heading', { name: 'Fuerza full body' })).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando entrenamiento…');
+    expect(await screen.findByRole('heading', { level: 1, name: 'HIIT express' })).toBeInTheDocument();
   });
 });
