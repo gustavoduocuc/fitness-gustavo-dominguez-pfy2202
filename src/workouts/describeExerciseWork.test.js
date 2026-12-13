@@ -6,4 +6,10 @@ describe('The Exercise Work Description', () => {
 
     expect(describeExerciseWork(exercise)).toBe('3 × 12 repeticiones');
   });
+
+  it('describes an exercise measured by time', () => {
+    const exercise = { sets: 3, reps: null, durationSeconds: 40 };
+
+    expect(describeExerciseWork(exercise)).toBe('3 × 40 s');
+  });
 });
