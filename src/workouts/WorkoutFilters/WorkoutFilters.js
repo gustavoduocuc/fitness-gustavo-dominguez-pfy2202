@@ -17,12 +17,8 @@ export function WorkoutFilters(props) {
     props.onDurationChange(value);
   }
 
-  function preventSubmit(event) {
-    event.preventDefault();
-  }
-
   return (
-    <form className="grid gap-3 sm:grid-cols-2" onSubmit={preventSubmit}>
+    <div className="grid gap-3 sm:grid-cols-2">
       <SelectField
         label="Categoría"
         name="category"
@@ -37,6 +33,6 @@ export function WorkoutFilters(props) {
         value={props.durationMinutes || anyDurationLabel}
         onChange={handleDurationChange}
       />
-    </form>
+    </div>
   );
 }
