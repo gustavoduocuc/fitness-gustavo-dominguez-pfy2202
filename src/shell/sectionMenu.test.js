@@ -12,12 +12,15 @@ function markedLinks(menu) {
 }
 
 describe('The Section Menu', () => {
-  it('offers Inicio as its only section', async () => {
+  it('offers Inicio and Entrenamientos', async () => {
     renderWithProviders({ path: '/' });
 
     const menu = await readMenu();
 
-    expect(within(menu).getAllByRole('link').map((link) => link.textContent)).toEqual(['Inicio']);
+    expect(within(menu).getAllByRole('link').map((link) => link.textContent)).toEqual([
+      'Inicio',
+      'Entrenamientos',
+    ]);
   });
 
   it('marks Inicio on the home page', async () => {
@@ -27,6 +30,24 @@ describe('The Section Menu', () => {
 
     expect(marked).toHaveLength(1);
     expect(marked[0]).toHaveTextContent('Inicio');
+  });
+
+  it('marks Entrenamientos on the catalog page', async () => {
+    renderWithProviders({ path: '/entrenamientos' });
+
+    const marked = markedLinks(await readMenu());
+
+    expect(marked).toHaveLength(1);
+    expect(marked[0]).toHaveTextContent('Entrenamientos');
+  });
+
+  it('marks Entrenamientos on a workout detail page', async () => {
+    renderWithProviders({ path: '/entrenamientos/carrera-suave' });
+
+    const marked = markedLinks(await readMenu());
+
+    expect(marked).toHaveLength(1);
+    expect(marked[0]).toHaveTextContent('Entrenamientos');
   });
 
   it('marks no section on an unknown address', async () => {
@@ -42,6 +63,8 @@ describe('The Section Menu', () => {
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Página no encontrada' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Volver a Inicio' })).toHaveAttribute('href', '/');
-    expect(screen.getByRole('link', { name: 'Entrenamientos' })).toHaveAttribute('href', '/');
+    expect(
+      within(screen.getByRole('banner')).getByRole('link', { name: 'Entrenamientos' })
+    ).toHaveAttribute('href', '/');
   });
 });
