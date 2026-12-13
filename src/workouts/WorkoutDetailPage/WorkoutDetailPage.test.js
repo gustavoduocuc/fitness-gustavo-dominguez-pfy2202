@@ -51,4 +51,11 @@ describe('The Workout Detail Page', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Detalle no disponible.');
     expect(screen.queryByRole('list', { name: 'Ejercicios' })).not.toBeInTheDocument();
   });
+
+  it('says no equipment is needed when the workout has none', async () => {
+    renderDetail('hiit-express');
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'HIIT express' })).toBeInTheDocument();
+    expect(screen.getByText('Sin equipamiento')).toBeInTheDocument();
+  });
 });
