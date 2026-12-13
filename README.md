@@ -80,4 +80,4 @@ Para que GitHub Pages sirva el sitio, después del primer despliegue hay que ir 
 
 - Ramas por tarea desde `main` y commits convencionales (`feat:`, `fix:`, `chore:`…).
 - TDD: primero la prueba, luego el código mínimo y después el refactor.
-- Las convenciones del equipo están en `AGENTS.md` y en `.claude/skills/`.
+- El detalle de las convenciones está en [`CONTRIBUTING.md`](CONTRIBUTING.md).
