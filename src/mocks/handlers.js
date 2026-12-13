@@ -41,6 +41,17 @@ export const handlers = [
   graphql.query('GetWorkoutDetail', async function getWorkoutDetail(info) {
     await delay(mockDelay(400));
     const workout = findWorkoutBySlug(workouts, info.variables.slug);
+    if (!workout) {
+      return HttpResponse.json({
+        data: { workoutDetail: null },
+        errors: [
+          {
+            message: 'No encontramos ese entrenamiento.',
+            extensions: { code: 'NOT_FOUND' },
+          },
+        ],
+      });
+    }
     return HttpResponse.json({ data: { workoutDetail: toWorkoutDetail(workout) } });
   }),
 ];

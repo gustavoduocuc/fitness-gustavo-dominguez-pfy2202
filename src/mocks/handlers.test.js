@@ -100,4 +100,13 @@ describe('The Workout Detail GraphQL Handler', () => {
     });
     expect(body.data.workoutDetail.exercises).toHaveLength(3);
   });
+
+  it('answers a not-found error and no data for an unknown workout', async () => {
+    const body = await requestWorkoutDetail('no-existe');
+
+    expect(body.data.workoutDetail).toBeNull();
+    expect(body.errors).toEqual([
+      expect.objectContaining({ extensions: { code: 'NOT_FOUND' } }),
+    ]);
+  });
 });
