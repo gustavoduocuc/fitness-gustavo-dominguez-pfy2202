@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router';
+import { usePlan } from '../../plan/usePlan';
 import { focusRingClass } from '../../ui/focusRing';
 
 const menuClass =
@@ -16,6 +17,9 @@ function sectionLinkClass(state) {
 }
 
 export function SectionMenu() {
+  const plan = usePlan();
+  const planLabel = `Mi plan, ${plan.count} entrenamientos`;
+
   return (
     <nav className={menuClass} aria-label="Secciones">
       <NavLink className={sectionLinkClass} to="/" end>
@@ -23,6 +27,9 @@ export function SectionMenu() {
       </NavLink>
       <NavLink className={sectionLinkClass} to="/entrenamientos">
         Entrenamientos
+      </NavLink>
+      <NavLink className={sectionLinkClass} to="/mi-plan" end aria-label={planLabel}>
+        Mi plan
       </NavLink>
     </nav>
   );

@@ -44,7 +44,7 @@ npm install
 npm start
 ```
 
-La app queda en <http://localhost:3000/fitness-gustavo-dominguez-pfy2202> (la ruta base viene del `homepage` de `package.json`). Si prefieres servirla en la raíz, usa `npm run start:e2e`, que levanta el mismo servidor con `PUBLIC_URL=/` en <http://localhost:3000>.
+La app queda en <http://localhost:3000/fitness-gustavo-dominguez-pfy2202/> (con barra final; la ruta base viene del `homepage` de `package.json`). Si prefieres servirla en la raíz, usa `npm run start:e2e`, que levanta el mismo servidor con `PUBLIC_URL=/` en <http://localhost:3000>.
 
 Para desactivar la API mock al compilar, copia `.env.example` a `.env.local` y descomenta `REACT_APP_USE_MOCKS=false`.
 
