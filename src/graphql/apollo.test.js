@@ -16,11 +16,13 @@ function Greeting() {
   return <p>{result.loading ? 'loading' : result.data.greeting}</p>;
 }
 
-test('a query with the real client shows its data', async () => {
+describe('The Apollo Query', () => {
+it('shows the query data from the real client', async () => {
   server.use(graphql.query('GetGreeting', () => HttpResponse.json({ data: { greeting: 'hola' } })));
 
   renderWithProviders({ ui: <Greeting /> });
 
   expect(screen.getByText('loading')).toBeInTheDocument();
   expect(await screen.findByText('hola')).toBeInTheDocument();
+});
 });
