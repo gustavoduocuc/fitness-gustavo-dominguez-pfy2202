@@ -1,4 +1,8 @@
-import { addWorkoutToPlan, togglePlanItemCompleted } from './planTransitions';
+import {
+  addWorkoutToPlan,
+  removeWorkoutFromPlan,
+  togglePlanItemCompleted,
+} from './planTransitions';
 
 describe('The Plan Transitions', () => {
   it('adds a workout with completed false', () => {
@@ -57,5 +61,26 @@ describe('The Plan Transitions', () => {
 
     const undone = togglePlanItemCompleted(done, 'carrera-suave');
     expect(undone[0].completed).toBe(false);
+  });
+
+  it('removes only the item with the given slug', () => {
+    const plan = [
+      {
+        slug: 'carrera-suave',
+        title: 'Carrera suave',
+        durationMinutes: 30,
+        caloriesBurned: 250,
+        completed: false,
+      },
+      {
+        slug: 'hiit-express',
+        title: 'HIIT express',
+        durationMinutes: 20,
+        caloriesBurned: 260,
+        completed: true,
+      },
+    ];
+
+    expect(removeWorkoutFromPlan(plan, 'carrera-suave')).toEqual([plan[1]]);
   });
 });

@@ -25,3 +25,9 @@ export function togglePlanItemCompleted(plan, slug) {
     return { ...item, completed: !item.completed };
   });
 }
+
+export function removeWorkoutFromPlan(plan, slug) {
+  return plan.filter(function keepOther(item) {
+    return item.slug !== slug;
+  });
+}
