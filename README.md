@@ -67,6 +67,23 @@ Para desactivar la API mock al compilar, copia `.env.example` a `.env.local` y d
 - **E2E**: las specs están en `cypress/e2e/*.cy.js` y corren contra el mock MSW del navegador.
 - **Lint**: `npm run lint` debe terminar en 0. En VS Code, `.vscode/settings.json` aplica las correcciones de ESLint al guardar.
 
+## Pruebas E2E
+
+Ejecución: `npm run test:e2e` levanta el servidor en la raíz y corre Cypress sin interfaz. Para depurar, `npm run start:e2e` en una terminal y `npm run cy:open` en otra.
+
+Reglas: el backend es el mock MSW del navegador (sin `cy.intercept`), sin esperas fijas, consultas de Testing Library y specs independientes entre sí.
+
+Negative check: cada spec se prueba rompiendo la app a propósito; debe fallar por la razón esperada y volver a pasar al restaurarla.
+
+| Spec | Recorrido | Negative check |
+|---|---|---|
+| `home.cy.js` | Home: encabezado, Inicio activo, 404 y service worker | Cambiar el texto del `h1` de la Home: falla al no encontrar el encabezado "Seguimiento de entrenamientos" |
+| `browse-workouts.cy.js` | Catálogo: de Home al listado, filtro por categoría y aviso sin coincidencias | `filterWorkouts` ignora la categoría: la lista sigue con 10 tarjetas en lugar de 2 |
+| `workout-detail.cy.js` | Detalle: ejercicios, series y repeticiones, descanso, calorías, ejercicio por tiempo y slug desconocido | `describeExerciseWork` escribe "reps" en vez de "repeticiones": no encuentra "3 × 12 repeticiones" |
+| `empty-and-errors.cy.js` | Entrenamiento sin ejercicios y fallos simulados de REST (catálogo) y GraphQL (detalle) | `ExerciseList` sin el aviso de vacío: no encuentra "Este entrenamiento aún no tiene ejercicios.". El catálogo pinta el error como vacío: no encuentra el `alert` |
+| `training-plan.cy.js` | Mi plan: agregar dos entrenamientos, contador del menú, resumen al marcar uno como hecho y persistencia al recargar | `writePlan` no guarda: tras recargar no aparece "1 / 2". `summarizePlan` suma los minutos de todos los ítems: no aparece "30 min" |
+| `navigation.cy.js` | Navegación: 404 en dirección anidada con enlace de vuelta, atrás y adelante, URL directa a un detalle | Quitar la ruta `entrenamientos/:slug`: la URL directa deja de mostrar "HIIT express" (cae en la 404) |
+
 ## Calidad de código
 
 Las reglas viven en `package.json` (`eslintConfig.rules`). `npm run lint` las revisa con cero advertencias permitidas.
