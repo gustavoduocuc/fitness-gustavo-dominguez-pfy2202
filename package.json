@@ -51,6 +51,7 @@
           "ignoreConsecutiveComments": true
         }
       ],
+      "react/jsx-key": "error",
       "no-console": [
         "warn",
         {
