@@ -52,6 +52,7 @@
         }
       ],
       "react/jsx-key": "error",
+      "react/self-closing-comp": "error",
       "no-console": [
         "warn",
         {
