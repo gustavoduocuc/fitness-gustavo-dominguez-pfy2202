@@ -24,6 +24,6 @@ describe('The Route Table', () => {
       return route.path === undefined ? 'index' : route.path;
     });
 
-    expect(paths).toEqual(['index', 'entrenamientos', 'entrenamientos/:slug', '*']);
+    expect(paths).toEqual(['index', 'entrenamientos', 'entrenamientos/:slug', 'mi-plan', '*']);
   });
 });

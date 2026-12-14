@@ -1,5 +1,8 @@
 import { act, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { Route, Routes, MemoryRouter } from 'react-router';
+import { PlanProvider } from '../../plan/PlanProvider';
+import { writePlan } from '../../plan/planStorage';
 import { graphqlFailsWith, neverResponds, respondsSlowly } from '../../mocks/scenarios';
 import { server } from '../../mocks/server';
 import { renderWithProviders } from '../../testing/renderWithProviders';
@@ -8,11 +11,13 @@ import { WorkoutDetailPage } from './WorkoutDetailPage';
 function renderDetail(slug) {
   return renderWithProviders({
     ui: (
-      <MemoryRouter initialEntries={[`/entrenamientos/${slug}`]}>
-        <Routes>
-          <Route path="/entrenamientos/:slug" element={<WorkoutDetailPage />} />
-        </Routes>
-      </MemoryRouter>
+      <PlanProvider>
+        <MemoryRouter initialEntries={[`/entrenamientos/${slug}`]}>
+          <Routes>
+            <Route path="/entrenamientos/:slug" element={<WorkoutDetailPage />} />
+          </Routes>
+        </MemoryRouter>
+      </PlanProvider>
     ),
   });
 }
@@ -88,5 +93,32 @@ describe('The Workout Detail Page', () => {
     expect(screen.queryByRole('heading', { name: 'Fuerza full body' })).not.toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent('Cargando entrenamiento…');
     expect(await screen.findByRole('heading', { level: 1, name: 'HIIT express' })).toBeInTheDocument();
+  });
+
+  it('adds the workout to the plan and shows En tu plan', async () => {
+    renderDetail('fuerza-full-body');
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Fuerza full body' })).toBeInTheDocument();
+    userEvent.click(screen.getByRole('button', { name: 'Agregar a mi plan' }));
+
+    expect(screen.getByRole('button', { name: 'En tu plan' })).toBeDisabled();
+  });
+
+  it('shows En tu plan when the workout is already in the plan', async () => {
+    writePlan([
+      {
+        slug: 'fuerza-full-body',
+        title: 'Fuerza full body',
+        durationMinutes: 45,
+        caloriesBurned: 320,
+        completed: false,
+      },
+    ]);
+
+    renderDetail('fuerza-full-body');
+
+    expect(await screen.findByRole('button', { name: 'En tu plan' })).toBeDisabled();
+    userEvent.click(screen.getByRole('button', { name: 'En tu plan' }));
+    expect(screen.getByRole('button', { name: 'En tu plan' })).toBeDisabled();
   });
 });
