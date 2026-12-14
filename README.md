@@ -203,7 +203,7 @@ Con un slug que no existe, la respuesta es `{ "data": { "workoutDetail": null },
 ```mermaid
 flowchart TB
   E2E["E2E con Cypress<br/>6 specs · 20 tests<br/>recorridos completos en el navegador"]
-  Comp["Componentes e integración con RTL<br/>30 suites · 119 tests<br/>páginas, filtros, detalle, plan, rutas"]
+  Comp["Componentes e integración con RTL<br/>30 suites · 120 tests<br/>páginas, filtros, detalle, plan, rutas"]
   Unit["Unitarias con Jest<br/>22 suites · 93 tests<br/>lógica pura, handlers, cliente HTTP"]
   Unit --> Comp --> E2E
 ```
