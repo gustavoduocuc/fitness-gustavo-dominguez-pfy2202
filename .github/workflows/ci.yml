@@ -1,16 +1,14 @@
-name: Pruebas E2E
+name: Integración continua
 
 on:
   pull_request:
-  push:
-    branches: [main]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  e2e:
+  checks:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -27,6 +25,9 @@ jobs:
           restore-keys: cypress-${{ runner.os }}-
       - run: npm ci
       - run: npm run lint
+      - run: npm test -- --watchAll=false --coverage
+        env:
+          CI: true
       - run: npm run test:e2e
         env:
           CI: true
