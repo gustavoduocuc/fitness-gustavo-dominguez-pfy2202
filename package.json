@@ -43,6 +43,7 @@
       "no-var": "error",
       "prefer-const": "error",
       "no-debugger": "error",
+      "curly": "error",
       "no-console": [
         "warn",
         {
