@@ -30,4 +30,14 @@ describe('The Catalog Browsing journey', () => {
     cy.findByText('Ningún entrenamiento coincide con los filtros.').should('be.visible');
     cy.findByRole('list', { name: 'Entrenamientos' }).should('not.exist');
   });
+
+  it('shows a category icon on every workout card and keeps them when filtering', () => {
+    cy.visit('/entrenamientos');
+    cy.findByRole('list', { name: 'Entrenamientos' }).should('be.visible');
+
+    cy.get('svg[data-icon]').should('have.length.at.least', 10);
+    cy.findByLabelText('Categoría').select('fuerza');
+
+    cy.findByRole('list', { name: 'Entrenamientos' }).find('svg[data-icon="fuerza"]').should('have.length', 4);
+  });
 });
