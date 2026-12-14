@@ -118,7 +118,7 @@ describe('The Workout Detail GraphQL Handler', () => {
     expect(body.data.workoutDetail.title).toBe('Estiramiento nocturno');
   });
 
-  describe('with the simulated failure flag', () => {
+  describe('The Simulated Detail Failure', () => {
     const originalEnv = process.env.NODE_ENV;
 
     afterEach(() => {
