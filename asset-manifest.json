@@ -1,0 +1,21 @@
+{
+  "files": {
+    "main.css": "/fitness-gustavo-dominguez-pfy2202/static/css/main.17a74757.css",
+    "main.js": "/fitness-gustavo-dominguez-pfy2202/static/js/main.e6f06c53.js",
+    "static/js/92.c5049eb4.chunk.js": "/fitness-gustavo-dominguez-pfy2202/static/js/92.c5049eb4.chunk.js",
+    "static/js/453.ad64a901.chunk.js": "/fitness-gustavo-dominguez-pfy2202/static/js/453.ad64a901.chunk.js",
+    "static/js/586.a439eb65.chunk.js": "/fitness-gustavo-dominguez-pfy2202/static/js/586.a439eb65.chunk.js",
+    "static/js/797.0b0fa6d3.chunk.js": "/fitness-gustavo-dominguez-pfy2202/static/js/797.0b0fa6d3.chunk.js",
+    "index.html": "/fitness-gustavo-dominguez-pfy2202/index.html",
+    "main.17a74757.css.map": "/fitness-gustavo-dominguez-pfy2202/static/css/main.17a74757.css.map",
+    "main.e6f06c53.js.map": "/fitness-gustavo-dominguez-pfy2202/static/js/main.e6f06c53.js.map",
+    "92.c5049eb4.chunk.js.map": "/fitness-gustavo-dominguez-pfy2202/static/js/92.c5049eb4.chunk.js.map",
+    "453.ad64a901.chunk.js.map": "/fitness-gustavo-dominguez-pfy2202/static/js/453.ad64a901.chunk.js.map",
+    "586.a439eb65.chunk.js.map": "/fitness-gustavo-dominguez-pfy2202/static/js/586.a439eb65.chunk.js.map",
+    "797.0b0fa6d3.chunk.js.map": "/fitness-gustavo-dominguez-pfy2202/static/js/797.0b0fa6d3.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.17a74757.css",
+    "static/js/main.e6f06c53.js"
+  ]
+}
