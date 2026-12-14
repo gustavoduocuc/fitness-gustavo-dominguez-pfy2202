@@ -5,7 +5,15 @@ import { RouterProvider } from 'react-router';
 import './index.css';
 import { createApolloClient } from './graphql/client';
 import reportWebVitals from './reportWebVitals';
+import { ensureBasenameTrailingSlash } from './routing/ensureBasenameTrailingSlash';
 import { appRouter } from './routing/routes';
+
+const basenameRedirect = ensureBasenameTrailingSlash(
+  process.env.PUBLIC_URL,
+  window.location.pathname,
+  window.location.search,
+  window.location.hash
+);
 
 // El mock se activa por defecto (también en producción); REACT_APP_USE_MOCKS=false lo desactiva.
 async function enableMocking() {
@@ -15,7 +23,10 @@ async function enableMocking() {
   try {
     const { worker } = await import('./mocks/browser');
     await worker.start({
-      serviceWorker: { url: `${process.env.PUBLIC_URL}/mockServiceWorker.js` },
+      serviceWorker: {
+        url: `${process.env.PUBLIC_URL}/mockServiceWorker.js`,
+        options: { scope: `${process.env.PUBLIC_URL}/` },
+      },
       onUnhandledRequest: 'bypass',
     });
   } catch (error) {
@@ -37,6 +48,9 @@ function renderApp() {
   );
 }
 
-enableMocking().then(renderApp);
-
-reportWebVitals();
+if (basenameRedirect) {
+  window.location.replace(basenameRedirect);
+} else {
+  enableMocking().then(renderApp);
+  reportWebVitals();
+}
