@@ -45,7 +45,7 @@ function PlanProbe() {
 }
 
 describe('The Plan Provider', () => {
-  it('starts empty and updates items after addWorkout', () => {
+  it('starts empty and shows the workout after adding it', () => {
     render(
       <PlanProvider>
         <PlanProbe />
@@ -62,7 +62,7 @@ describe('The Plan Provider', () => {
     expect(screen.getByText('Carrera suave:false')).toBeInTheDocument();
   });
 
-  it('requires PlanProvider when usePlan is used', () => {
+  it('tells the caller when the plan is used outside its provider', () => {
     function Broken() {
       usePlan();
       return null;
