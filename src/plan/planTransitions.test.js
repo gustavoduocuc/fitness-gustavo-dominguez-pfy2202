@@ -21,4 +21,23 @@ describe('The Plan Transitions', () => {
       },
     ]);
   });
+
+  it('does not duplicate a slug already in the plan', () => {
+    const existing = {
+      slug: 'carrera-suave',
+      title: 'Carrera suave',
+      durationMinutes: 30,
+      caloriesBurned: 250,
+      completed: false,
+    };
+
+    const plan = addWorkoutToPlan([existing], {
+      slug: 'carrera-suave',
+      title: 'Carrera suave',
+      durationMinutes: 30,
+      caloriesBurned: 250,
+    });
+
+    expect(plan).toEqual([existing]);
+  });
 });

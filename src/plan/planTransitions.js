@@ -1,4 +1,10 @@
 export function addWorkoutToPlan(plan, workout) {
+  if (plan.some(function hasSlug(item) {
+    return item.slug === workout.slug;
+  })) {
+    return plan;
+  }
+
   return [
     ...plan,
     {
