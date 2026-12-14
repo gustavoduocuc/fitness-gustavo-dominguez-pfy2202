@@ -31,6 +31,24 @@ describe('The Section Menu', () => {
     expect(within(menu).getByRole('link', { name: 'Mi plan, 0 entrenamientos' })).toBeInTheDocument();
   });
 
+  it('announces one workout in singular', async () => {
+    writePlan([
+      {
+        slug: 'carrera-suave',
+        title: 'Carrera suave',
+        durationMinutes: 30,
+        caloriesBurned: 250,
+        completed: false,
+      },
+    ]);
+
+    renderWithProviders({ path: '/' });
+
+    const menu = await readMenu();
+
+    expect(within(menu).getByRole('link', { name: 'Mi plan, 1 entrenamiento' })).toBeInTheDocument();
+  });
+
   it('announces the plan count when the plan has items', async () => {
     writePlan([
       {

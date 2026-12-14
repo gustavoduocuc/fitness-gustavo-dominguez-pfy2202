@@ -18,7 +18,8 @@ function sectionLinkClass(state) {
 
 export function SectionMenu() {
   const plan = usePlan();
-  const planLabel = `Mi plan, ${plan.count} entrenamientos`;
+  const workoutsWord = plan.count === 1 ? 'entrenamiento' : 'entrenamientos';
+  const planLabel = `Mi plan, ${plan.count} ${workoutsWord}`;
 
   return (
     <nav className={menuClass} aria-label="Secciones">
