@@ -8,4 +8,15 @@ describe('The Catalog Browsing journey', () => {
     cy.findByRole('heading', { level: 1, name: 'Entrenamientos' }).should('be.visible');
     cy.findByRole('list', { name: 'Entrenamientos' }).findAllByRole('heading', { level: 2 }).should('have.length', 10);
   });
+
+  it('narrows the list when filtering by category', () => {
+    cy.visit('/entrenamientos');
+    cy.findByRole('list', { name: 'Entrenamientos' }).should('be.visible');
+
+    cy.findByLabelText('Categoría').select('fuerza');
+
+    cy.findByRole('list', { name: 'Entrenamientos' }).findAllByRole('heading', { level: 2 }).should('have.length', 2);
+    cy.findByRole('heading', { level: 2, name: 'Fuerza full body' }).should('be.visible');
+    cy.findByRole('heading', { level: 2, name: 'Piernas y glúteos' }).should('be.visible');
+  });
 });
