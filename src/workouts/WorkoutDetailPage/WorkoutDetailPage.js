@@ -5,6 +5,7 @@ import { StatTile } from '../../ui/StatTile/StatTile';
 import { StatusMessage } from '../../ui/StatusMessage/StatusMessage';
 import { CaloriesBadge } from '../CaloriesBadge/CaloriesBadge';
 import { CategoryBadge } from '../CategoryBadge/CategoryBadge';
+import { CategoryIcon } from '../CategoryIcon/CategoryIcon';
 import { ExerciseList } from '../ExerciseList/ExerciseList';
 import { formatEquipment } from '../formatEquipment';
 import { useWorkoutDetail } from '../useWorkoutDetail';
@@ -16,7 +17,12 @@ function WorkoutDetailContent(props) {
   return (
     <article className="flex max-w-reading flex-col gap-6">
       <header className="flex flex-col gap-3">
-        <PageTitle>{workout.title}</PageTitle>
+        <div className="flex items-center gap-3">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-card bg-accent-soft text-accent-strong">
+            <CategoryIcon category={workout.category} className="h-8 w-8" />
+          </span>
+          <PageTitle>{workout.title}</PageTitle>
+        </div>
         <div className="flex flex-wrap items-center gap-2">
           <CategoryBadge category={workout.category} />
         </div>
