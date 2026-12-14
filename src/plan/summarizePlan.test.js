@@ -33,4 +33,23 @@ describe('The Plan Summary', () => {
       calories: 330,
     });
   });
+
+  it('returns zero minutes and calories when nothing is completed', () => {
+    const plan = [
+      {
+        slug: 'hiit-express',
+        title: 'HIIT express',
+        durationMinutes: 20,
+        caloriesBurned: 260,
+        completed: false,
+      },
+    ];
+
+    expect(summarizePlan(plan)).toEqual({
+      completed: 0,
+      total: 1,
+      minutes: 0,
+      calories: 0,
+    });
+  });
 });
