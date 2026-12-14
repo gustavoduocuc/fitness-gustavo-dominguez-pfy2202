@@ -17,6 +17,16 @@ describe('The Workout Detail journey', () => {
     cy.findAllByText('Descanso 60 s').should('have.length', 3);
   });
 
+  it('shows a timed exercise with its duration and no rest', () => {
+    cy.visit('/entrenamientos');
+
+    cy.findByRole('link', { name: /Carrera suave/ }).click();
+
+    cy.findByRole('heading', { level: 1, name: 'Carrera suave' }).should('be.visible');
+    cy.findByText('1 × 1800 s').should('be.visible');
+    cy.findByText('Sin descanso').should('be.visible');
+  });
+
   it('shows the not found notice for an unknown workout and goes back to the catalog', () => {
     cy.visit('/entrenamientos/no-existe');
 
