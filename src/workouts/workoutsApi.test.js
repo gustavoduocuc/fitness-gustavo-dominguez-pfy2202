@@ -26,6 +26,15 @@ describe('The Workouts API', () => {
     });
   });
 
+  it('shows the message and status when categories fail to load', async () => {
+    server.use(restFailsWith('/api/categories', 500, 'Categorías no disponibles.'));
+
+    await expect(listCategories()).rejects.toMatchObject({
+      message: 'Categorías no disponibles.',
+      status: 500,
+    });
+  });
+
   it('answers an empty list when the workouts endpoint is empty', async () => {
     server.use(restRespondsEmpty('/api/workouts'));
 
