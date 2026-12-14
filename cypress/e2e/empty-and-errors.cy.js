@@ -15,4 +15,13 @@ describe('The Empty and Failure States journey', () => {
     cy.findByRole('alert').should('contain.text', 'No se pudo cargar el detalle del entrenamiento.');
     cy.findByRole('list', { name: 'Ejercicios' }).should('not.exist');
   });
+
+  it('shows an alert when the catalog service fails', () => {
+    cy.simulateBackendFailure('workouts');
+
+    cy.visit('/entrenamientos');
+
+    cy.findByRole('alert').should('contain.text', 'No se pudieron cargar los entrenamientos.');
+    cy.findByRole('list', { name: 'Entrenamientos' }).should('not.exist');
+  });
 });
