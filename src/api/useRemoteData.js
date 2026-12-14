@@ -8,7 +8,6 @@ function toSuccessState(data) {
   return { status: isEmpty ? 'empty' : 'success', data, error: null };
 }
 
-// Load recibe un AbortSignal y devuelve una promesa; se vuelve a ejecutar si cambian las dependencias.
 export function useRemoteData(load, dependencies) {
   const [state, setState] = useState(loadingState);
 
