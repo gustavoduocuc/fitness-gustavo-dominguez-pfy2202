@@ -44,6 +44,13 @@
       "prefer-const": "error",
       "no-debugger": "error",
       "curly": "error",
+      "capitalized-comments": [
+        "error",
+        "always",
+        {
+          "ignoreConsecutiveComments": true
+        }
+      ],
       "no-console": [
         "warn",
         {

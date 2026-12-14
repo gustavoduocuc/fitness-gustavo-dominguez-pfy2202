@@ -13,7 +13,7 @@ function createTestClient() {
   });
 }
 
-// options.basename simula el subpath publicado. Sin options.ui renderiza la app completa en options.path; con options.ui, solo ese componente.
+// Options.basename simula el subpath publicado. Sin options.ui renderiza la app completa en options.path; con options.ui, solo ese componente.
 // Los providers propios de la app van en AppShell, dentro de las rutas, para que aquí no haya que repetirlos.
 export function renderWithProviders(options = {}) {
   const client = createTestClient();

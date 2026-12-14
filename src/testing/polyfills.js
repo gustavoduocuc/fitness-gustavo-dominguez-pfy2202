@@ -1,10 +1,10 @@
-// msw/node corre sobre el Jest 27 de CRA (jsdom), que no trae varias APIs web de Node.
+// Msw/node corre sobre el Jest 27 de CRA (jsdom), que no trae varias APIs web de Node.
 // Este archivo se importa primero en setupTests.js, antes de cargar msw.
 const { TextDecoder, TextEncoder } = require('util');
 const { ReadableStream, TransformStream, WritableStream } = require('stream/web');
 const { BroadcastChannel } = require('worker_threads');
 
-// jsdom no expone el fetch de Node y el de whatwg-fetch devuelve cuerpos vacíos con MSW:
+// Jsdom no expone el fetch de Node y el de whatwg-fetch devuelve cuerpos vacíos con MSW:
 // se toman las clases del contexto principal de Node.
 const nodeGlobal = require('vm').runInThisContext('globalThis');
 
