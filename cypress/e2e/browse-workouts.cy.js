@@ -19,4 +19,15 @@ describe('The Catalog Browsing journey', () => {
     cy.findByRole('heading', { level: 2, name: 'Fuerza full body' }).should('be.visible');
     cy.findByRole('heading', { level: 2, name: 'Piernas y glúteos' }).should('be.visible');
   });
+
+  it('tells when no workout matches the filters', () => {
+    cy.visit('/entrenamientos');
+    cy.findByRole('list', { name: 'Entrenamientos' }).should('be.visible');
+
+    cy.findByLabelText('Categoría').select('fuerza');
+    cy.findByLabelText('Duración').select('15');
+
+    cy.findByText('Ningún entrenamiento coincide con los filtros.').should('be.visible');
+    cy.findByRole('list', { name: 'Entrenamientos' }).should('not.exist');
+  });
 });
