@@ -10,7 +10,8 @@ function deferred() {
   return handlers;
 }
 
-test('starts loading and then exposes the data', async () => {
+describe('The Remote Data Hook', () => {
+it('shows loading and then the loaded data', async () => {
   const load = jest.fn().mockResolvedValue([1, 2]);
 
   const { result } = renderHook(() => useRemoteData(load, []));
@@ -20,14 +21,14 @@ test('starts loading and then exposes the data', async () => {
   expect(result.current.data).toEqual([1, 2]);
 });
 
-test('an empty list is the empty state', async () => {
+it('shows an empty state when the list is empty', async () => {
   const { result } = renderHook(() => useRemoteData(() => Promise.resolve([]), []));
 
   await waitFor(() => expect(result.current.status).toBe('empty'));
   expect(result.current.data).toEqual([]);
 });
 
-test('a failure is the error state with its error', async () => {
+it('shows an error state when the load fails', async () => {
   const failure = new Error('falló');
 
   const { result } = renderHook(() => useRemoteData(() => Promise.reject(failure), []));
@@ -36,7 +37,7 @@ test('a failure is the error state with its error', async () => {
   expect(result.current.error).toBe(failure);
 });
 
-test('aborts the request on unmount without reporting an error', async () => {
+it('drops the load on unmount without showing an error', async () => {
   const pending = deferred();
   let receivedSignal;
   const load = (signal) => {
@@ -53,7 +54,7 @@ test('aborts the request on unmount without reporting an error', async () => {
   });
 });
 
-test('reloads and aborts the previous request when dependencies change', async () => {
+it('loads again when its inputs change and drops the previous request', async () => {
   const signals = [];
   const load = jest.fn((signal) => {
     signals.push(signal);
@@ -73,7 +74,7 @@ test('reloads and aborts the previous request when dependencies change', async (
   expect(load).toHaveBeenCalledTimes(2);
 });
 
-test('the latest request wins when responses arrive out of order', async () => {
+it('keeps the latest data when responses arrive out of order', async () => {
   const first = deferred();
   const second = deferred();
   const requests = { a: first, b: second };
@@ -93,4 +94,5 @@ test('the latest request wins when responses arrive out of order', async () => {
   });
 
   expect(result.current.data).toEqual(['B']);
+});
 });
