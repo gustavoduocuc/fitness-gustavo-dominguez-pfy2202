@@ -4,12 +4,13 @@ import { getRouterBasename } from './routerBasename';
 
 const publishedBase = '/fitness-gustavo-dominguez-pfy2202';
 
-test('an empty public url keeps the app at the root', () => {
+describe('The Router Basename', () => {
+it('keeps the app at the root when the public url is empty', () => {
   expect(getRouterBasename('')).toBe('/');
   expect(getRouterBasename(undefined)).toBe('/');
 });
 
-test('a public url becomes the router base without a trailing slash', () => {
+it('uses the public url as the base without a trailing slash', () => {
   expect(getRouterBasename(publishedBase)).toBe(publishedBase);
   expect(getRouterBasename(`${publishedBase}/`)).toBe(publishedBase);
 });
@@ -18,7 +19,7 @@ function renderPublished(path) {
   renderWithProviders({ path, basename: publishedBase });
 }
 
-test('the root address under the base opens home', async () => {
+it('opens home at the root address under the base', async () => {
   renderPublished('/');
 
   expect(
@@ -27,7 +28,7 @@ test('the root address under the base opens home', async () => {
   expect(screen.getByRole('link', { name: 'Inicio' })).toHaveAttribute('aria-current', 'page');
 });
 
-test('an unknown address under the base shows the app notice', async () => {
+it('shows the app notice for an unknown address under the base', async () => {
   renderPublished('/no-existe');
 
   expect(
@@ -37,4 +38,5 @@ test('an unknown address under the base shows the app notice', async () => {
     'href',
     publishedBase
   );
+});
 });
