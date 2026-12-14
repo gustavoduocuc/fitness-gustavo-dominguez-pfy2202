@@ -1,7 +1,7 @@
 import { PLAN_STORAGE_KEY, readPlan, writePlan } from './planStorage';
 
 describe('The Plan Storage', () => {
-  it('round-trips a valid plan array under trainingPlan', () => {
+  it('stores a valid plan and reads it back', () => {
     const plan = [
       {
         slug: 'carrera-suave',
