@@ -7,10 +7,14 @@ describe('The Workout Lookup By Slug', () => {
   ];
 
   it('finds the workout with the given slug', () => {
-    expect(findWorkoutBySlug(workouts, 'hiit-express')).toEqual(workouts[1]);
+    const workout = findWorkoutBySlug(workouts, 'hiit-express');
+
+    expect(workout).toEqual(workouts[1]);
   });
 
   it('does not find a workout when the slug is unknown', () => {
-    expect(findWorkoutBySlug(workouts, 'no-existe')).toBeUndefined();
+    const workout = findWorkoutBySlug(workouts, 'no-existe');
+
+    expect(workout).toBeUndefined();
   });
 });

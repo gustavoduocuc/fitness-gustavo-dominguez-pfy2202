@@ -82,6 +82,7 @@ describe('The Plan Provider', () => {
 
     userEvent.click(screen.getByRole('button', { name: 'add' }));
     userEvent.click(screen.getByRole('button', { name: 'toggle' }));
+
     expect(screen.getByText('Carrera suave:true')).toBeInTheDocument();
 
     view.unmount();
@@ -106,7 +107,9 @@ describe('The Plan Provider', () => {
     );
 
     expect(screen.getByText('count:0')).toBeInTheDocument();
+
     userEvent.click(screen.getByRole('button', { name: 'add' }));
+
     expect(screen.getByText('count:1')).toBeInTheDocument();
   });
 });

@@ -58,9 +58,11 @@ describe('The Plan Transitions', () => {
     ];
 
     const done = togglePlanItemCompleted(plan, 'carrera-suave');
+
     expect(done[0].completed).toBe(true);
 
     const undone = togglePlanItemCompleted(done, 'carrera-suave');
+
     expect(undone[0].completed).toBe(false);
   });
 
@@ -106,7 +108,9 @@ describe('The Plan Transitions', () => {
       },
     ];
 
-    expect(removeWorkoutFromPlan(plan, 'carrera-suave')).toEqual([plan[1]]);
+    const remaining = removeWorkoutFromPlan(plan, 'carrera-suave');
+
+    expect(remaining).toEqual([plan[1]]);
   });
 
   it('clears the plan to an empty list', () => {
@@ -120,6 +124,8 @@ describe('The Plan Transitions', () => {
       },
     ];
 
-    expect(clearPlan(plan)).toEqual([]);
+    const cleared = clearPlan(plan);
+
+    expect(cleared).toEqual([]);
   });
 });
