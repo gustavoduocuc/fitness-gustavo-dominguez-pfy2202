@@ -78,6 +78,7 @@ Negative check: cada spec se prueba rompiendo la app a propósito; debe fallar p
 | Spec | Recorrido | Negative check |
 |---|---|---|
 | `home.cy.js` | Home: encabezado, Inicio activo, 404 y service worker | Cambiar el texto del `h1` de la Home: falla al no encontrar el encabezado "Seguimiento de entrenamientos" |
+| `browse-workouts.cy.js` | Catálogo: de Home al listado, filtro por categoría y aviso sin coincidencias | `filterWorkouts` ignora la categoría: la lista sigue con 10 tarjetas en lugar de 2 |
 
 ## Calidad de código
 
