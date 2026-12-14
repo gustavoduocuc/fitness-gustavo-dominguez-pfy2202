@@ -17,4 +17,15 @@ describe('The Plan Storage', () => {
     expect(localStorage.getItem(PLAN_STORAGE_KEY)).toBe(JSON.stringify(plan));
     expect(readPlan()).toEqual(plan);
   });
+
+  it('returns an empty plan when stored data is invalid', () => {
+    localStorage.setItem(PLAN_STORAGE_KEY, '{not-json');
+    expect(readPlan()).toEqual([]);
+
+    localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify({ slug: 'x' }));
+    expect(readPlan()).toEqual([]);
+
+    localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify([{ title: 'sin slug' }]));
+    expect(readPlan()).toEqual([]);
+  });
 });
