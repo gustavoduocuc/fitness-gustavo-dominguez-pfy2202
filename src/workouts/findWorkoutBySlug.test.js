@@ -10,7 +10,7 @@ describe('The Workout Lookup By Slug', () => {
     expect(findWorkoutBySlug(workouts, 'hiit-express')).toEqual(workouts[1]);
   });
 
-  it('answers undefined when the slug is unknown', () => {
+  it('does not find a workout when the slug is unknown', () => {
     expect(findWorkoutBySlug(workouts, 'no-existe')).toBeUndefined();
   });
 });
