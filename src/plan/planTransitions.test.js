@@ -58,10 +58,36 @@ describe('The Plan Transitions', () => {
     ];
 
     const done = togglePlanItemCompleted(plan, 'carrera-suave');
+
     expect(done[0].completed).toBe(true);
 
     const undone = togglePlanItemCompleted(done, 'carrera-suave');
+
     expect(undone[0].completed).toBe(false);
+  });
+
+  it('keeps the other item unchanged when one workout is completed', () => {
+    const plan = [
+      {
+        slug: 'carrera-suave',
+        title: 'Carrera suave',
+        durationMinutes: 30,
+        caloriesBurned: 250,
+        completed: false,
+      },
+      {
+        slug: 'hiit-express',
+        title: 'HIIT express',
+        durationMinutes: 20,
+        caloriesBurned: 260,
+        completed: true,
+      },
+    ];
+
+    const next = togglePlanItemCompleted(plan, 'carrera-suave');
+
+    expect(next[1]).toEqual(plan[1]);
+    expect(next[0].completed).toBe(true);
   });
 
   it('removes only the item with the given slug', () => {
@@ -82,7 +108,9 @@ describe('The Plan Transitions', () => {
       },
     ];
 
-    expect(removeWorkoutFromPlan(plan, 'carrera-suave')).toEqual([plan[1]]);
+    const remaining = removeWorkoutFromPlan(plan, 'carrera-suave');
+
+    expect(remaining).toEqual([plan[1]]);
   });
 
   it('clears the plan to an empty list', () => {
@@ -96,6 +124,8 @@ describe('The Plan Transitions', () => {
       },
     ];
 
-    expect(clearPlan(plan)).toEqual([]);
+    const cleared = clearPlan(plan);
+
+    expect(cleared).toEqual([]);
   });
 });

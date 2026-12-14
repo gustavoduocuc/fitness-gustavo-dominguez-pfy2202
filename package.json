@@ -43,6 +43,16 @@
       "no-var": "error",
       "prefer-const": "error",
       "no-debugger": "error",
+      "curly": "error",
+      "capitalized-comments": [
+        "error",
+        "always",
+        {
+          "ignoreConsecutiveComments": true
+        }
+      ],
+      "react/jsx-key": "error",
+      "react/self-closing-comp": "error",
       "no-console": [
         "warn",
         {

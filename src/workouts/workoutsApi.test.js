@@ -20,15 +20,30 @@ describe('The Workouts API', () => {
   it('surfaces a server failure when the workouts endpoint fails', async () => {
     server.use(restFailsWith('/api/workouts', 500, 'Catálogo no disponible.'));
 
-    await expect(listWorkouts()).rejects.toMatchObject({
+    const pending = listWorkouts();
+
+    await expect(pending).rejects.toMatchObject({
       message: 'Catálogo no disponible.',
       status: 500,
     });
   });
 
-  it('answers an empty list when the workouts endpoint is empty', async () => {
+  it('shows the message and status when categories fail to load', async () => {
+    server.use(restFailsWith('/api/categories', 500, 'Categorías no disponibles.'));
+
+    const pending = listCategories();
+
+    await expect(pending).rejects.toMatchObject({
+      message: 'Categorías no disponibles.',
+      status: 500,
+    });
+  });
+
+  it('shows an empty list when the workouts endpoint is empty', async () => {
     server.use(restRespondsEmpty('/api/workouts'));
 
-    await expect(listWorkouts()).resolves.toEqual([]);
+    const catalog = await listWorkouts();
+
+    expect(catalog).toEqual([]);
   });
 });

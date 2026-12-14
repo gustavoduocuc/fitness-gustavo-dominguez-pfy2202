@@ -9,7 +9,8 @@ const getGreeting = gql`
   }
 `;
 
-test('the client sends its queries to the graphql endpoint', async () => {
+describe('The Apollo Client', () => {
+it('loads its query from the graphql endpoint', async () => {
   let requestedPath;
   server.use(
     graphql.query('GetGreeting', (info) => {
@@ -22,4 +23,5 @@ test('the client sends its queries to the graphql endpoint', async () => {
 
   expect(requestedPath).toBe('/graphql');
   expect(result.data).toEqual({ greeting: 'hola' });
+});
 });

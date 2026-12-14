@@ -10,73 +10,81 @@ function respondWith(status, body) {
   server.use(http.get(resourcePath, () => HttpResponse.json(body, { status })));
 }
 
-test('returns the parsed body of a successful response', async () => {
-  respondWith(200, [{ id: 1 }]);
+describe('The HTTP Client', () => {
+  it('shows the body of a successful response', async () => {
+    respondWith(200, [{ id: 1 }]);
 
-  await expect(getJson(resourcePath)).resolves.toEqual([{ id: 1 }]);
-});
+    const body = await getJson(resourcePath);
 
-test('passes the abort signal to fetch', async () => {
-  server.use(neverResponds(resourcePath));
-  const controller = new AbortController();
-
-  const pending = getJson(resourcePath, { signal: controller.signal });
-  controller.abort();
-
-  await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
-});
-
-test('a failed response throws an ApiError with its status and message', async () => {
-  respondWith(404, { message: 'El recurso no existe.' });
-
-  await expect(getJson(resourcePath)).rejects.toMatchObject({
-    name: 'ApiError',
-    status: 404,
-    message: 'El recurso no existe.',
+    expect(body).toEqual([{ id: 1 }]);
   });
-});
 
-test('a failed response without a JSON body uses a fallback message', async () => {
-  server.use(http.get(resourcePath, () => HttpResponse.text('no es json', { status: 500 })));
+  it('cancels the request when the caller aborts', async () => {
+    server.use(neverResponds(resourcePath));
+    const controller = new AbortController();
 
-  const failure = await getJson(resourcePath).catch((error) => error);
+    const pending = getJson(resourcePath, { signal: controller.signal });
+    controller.abort();
 
-  expect(failure).toBeInstanceOf(ApiError);
-  expect(failure.status).toBe(500);
-  expect(failure.message).toMatch(/servidor/i);
-});
+    await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
+  });
 
-test('an invalid JSON body in a successful response is an error', async () => {
-  server.use(http.get(resourcePath, () => HttpResponse.text('no es json')));
+  it('reports a failed response with its status and message', async () => {
+    respondWith(404, { message: 'El recurso no existe.' });
 
-  await expect(getJson(resourcePath)).rejects.toBeInstanceOf(ApiError);
-});
+    const pending = getJson(resourcePath);
 
-test('a network failure becomes an ApiError without status', async () => {
-  server.use(http.get(resourcePath, () => HttpResponse.error()));
+    await expect(pending).rejects.toMatchObject({
+      name: 'ApiError',
+      status: 404,
+      message: 'El recurso no existe.',
+    });
+  });
 
-  const failure = await getJson(resourcePath).catch((error) => error);
+  it('shows a fallback message when a failed response has no JSON body', async () => {
+    server.use(http.get(resourcePath, () => HttpResponse.text('no es json', { status: 500 })));
 
-  expect(failure).toBeInstanceOf(ApiError);
-  expect(failure.status).toBeUndefined();
-  expect(failure.message).toMatch(/conexión|red/i);
-});
+    const failure = await getJson(resourcePath).catch((error) => error);
 
-test('an abort error is passed through untouched', async () => {
-  server.use(neverResponds(resourcePath));
-  const controller = new AbortController();
+    expect(failure).toBeInstanceOf(ApiError);
+    expect(failure.status).toBe(500);
+    expect(failure.message).toMatch(/servidor/i);
+  });
 
-  const pending = getJson(resourcePath, { signal: controller.signal });
-  controller.abort();
+  it('reports an error when a successful response is not JSON', async () => {
+    server.use(http.get(resourcePath, () => HttpResponse.text('no es json')));
 
-  await expect(pending).rejects.toBe(controller.signal.reason);
-});
+    const pending = getJson(resourcePath);
 
-test('a failed response with a JSON body but no message uses the fallback message', async () => {
-  respondWith(500, { detail: 'sin mensaje' });
+    await expect(pending).rejects.toBeInstanceOf(ApiError);
+  });
 
-  const failure = await getJson(resourcePath).catch((error) => error);
+  it('reports a connection problem without a status when the network fails', async () => {
+    server.use(http.get(resourcePath, () => HttpResponse.error()));
 
-  expect(failure.status).toBe(500);
-  expect(failure.message).toMatch(/servidor/i);
+    const failure = await getJson(resourcePath).catch((error) => error);
+
+    expect(failure).toBeInstanceOf(ApiError);
+    expect(failure.status).toBeUndefined();
+    expect(failure.message).toMatch(/conexión|red/i);
+  });
+
+  it('keeps an abort as an abort when the caller cancels', async () => {
+    server.use(neverResponds(resourcePath));
+    const controller = new AbortController();
+
+    const pending = getJson(resourcePath, { signal: controller.signal });
+    controller.abort();
+
+    await expect(pending).rejects.toBe(controller.signal.reason);
+  });
+
+  it('shows a fallback message when a failed response has no message', async () => {
+    respondWith(500, { detail: 'sin mensaje' });
+
+    const failure = await getJson(resourcePath).catch((error) => error);
+
+    expect(failure.status).toBe(500);
+    expect(failure.message).toMatch(/servidor/i);
+  });
 });

@@ -22,7 +22,7 @@ describe('The Card', () => {
     expect(screen.getByText('Disponible')).not.toHaveAttribute('aria-disabled');
   });
 
-  it('renders as the element it is asked to be', () => {
+  it('shows its content as the element it is asked to be', () => {
     render(<Card as="article">Rutina de fuerza</Card>);
 
     expect(screen.getByRole('article')).toHaveTextContent('Rutina de fuerza');

@@ -5,7 +5,8 @@ import { render } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { routes } from '../routing/routes';
 
-// Cliente real hacia /graphql (lo responde MSW); fetch explícito y caché nueva por llamada.
+// MSW responde /graphql, así que el cliente es el real.
+// La caché es nueva en cada render para que una prueba no vea los datos de otra.
 function createTestClient() {
   return new ApolloClient({
     link: new HttpLink({ uri: '/graphql', fetch: (...args) => fetch(...args) }),
@@ -13,7 +14,7 @@ function createTestClient() {
   });
 }
 
-// options.basename simula el subpath publicado. Sin options.ui renderiza la app completa en options.path; con options.ui, solo ese componente.
+// Options.basename simula el subpath publicado.
 // Los providers propios de la app van en AppShell, dentro de las rutas, para que aquí no haya que repetirlos.
 export function renderWithProviders(options = {}) {
   const client = createTestClient();
