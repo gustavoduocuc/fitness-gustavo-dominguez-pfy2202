@@ -1,4 +1,4 @@
-import { cleanup, screen, within } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { writePlan } from '../plan/planStorage';
 import { renderWithProviders } from '../testing/renderWithProviders';
 
@@ -25,7 +25,9 @@ describe('The Section Menu', () => {
 
   it('announces zero when the plan is empty', async () => {
     renderWithProviders({ path: '/' });
+
     const menu = await readMenu();
+
     expect(within(menu).getByRole('link', { name: 'Mi plan, 0 entrenamientos' })).toBeInTheDocument();
   });
 
@@ -47,9 +49,10 @@ describe('The Section Menu', () => {
       },
     ]);
 
-    cleanup();
     renderWithProviders({ path: '/' });
+
     const menu = await readMenu();
+
     expect(within(menu).getByRole('link', { name: 'Mi plan, 2 entrenamientos' })).toBeInTheDocument();
   });
 

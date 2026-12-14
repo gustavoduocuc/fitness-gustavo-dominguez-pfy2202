@@ -34,7 +34,7 @@ describe('The Plan Summary', () => {
     });
   });
 
-  it('returns zero minutes and calories when nothing is completed', () => {
+  it('counts zero minutes and calories when nothing is completed', () => {
     const plan = [
       {
         slug: 'hiit-express',
@@ -45,7 +45,9 @@ describe('The Plan Summary', () => {
       },
     ];
 
-    expect(summarizePlan(plan)).toEqual({
+    const summary = summarizePlan(plan);
+
+    expect(summary).toEqual({
       completed: 0,
       total: 1,
       minutes: 0,

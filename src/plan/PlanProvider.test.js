@@ -62,7 +62,7 @@ describe('The Plan Provider', () => {
     expect(screen.getByText('Carrera suave:false')).toBeInTheDocument();
   });
 
-  it('throws when usePlan is used outside the provider', () => {
+  it('requires PlanProvider when usePlan is used', () => {
     function Broken() {
       usePlan();
       return null;

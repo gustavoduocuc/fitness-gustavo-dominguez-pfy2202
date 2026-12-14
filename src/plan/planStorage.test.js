@@ -18,14 +18,17 @@ describe('The Plan Storage', () => {
     expect(readPlan()).toEqual(plan);
   });
 
-  it('returns an empty plan when stored data is invalid', () => {
+  it('treats invalid stored data as an empty plan', () => {
     localStorage.setItem(PLAN_STORAGE_KEY, '{not-json');
+
     expect(readPlan()).toEqual([]);
 
     localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify({ slug: 'x' }));
+
     expect(readPlan()).toEqual([]);
 
     localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify([{ title: 'sin slug' }]));
+
     expect(readPlan()).toEqual([]);
   });
 });
