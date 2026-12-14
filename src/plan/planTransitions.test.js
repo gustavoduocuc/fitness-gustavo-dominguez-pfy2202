@@ -1,5 +1,6 @@
 import {
   addWorkoutToPlan,
+  clearPlan,
   removeWorkoutFromPlan,
   togglePlanItemCompleted,
 } from './planTransitions';
@@ -82,5 +83,19 @@ describe('The Plan Transitions', () => {
     ];
 
     expect(removeWorkoutFromPlan(plan, 'carrera-suave')).toEqual([plan[1]]);
+  });
+
+  it('clears the plan to an empty list', () => {
+    const plan = [
+      {
+        slug: 'carrera-suave',
+        title: 'Carrera suave',
+        durationMinutes: 30,
+        caloriesBurned: 250,
+        completed: false,
+      },
+    ];
+
+    expect(clearPlan(plan)).toEqual([]);
   });
 });

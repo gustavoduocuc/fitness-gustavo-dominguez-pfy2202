@@ -31,3 +31,7 @@ export function removeWorkoutFromPlan(plan, slug) {
     return item.slug !== slug;
   });
 }
+
+export function clearPlan() {
+  return [];
+}
