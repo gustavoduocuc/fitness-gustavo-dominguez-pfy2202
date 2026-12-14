@@ -1,4 +1,5 @@
-import { screen, within } from '@testing-library/react';
+import { cleanup, screen, within } from '@testing-library/react';
+import { writePlan } from '../plan/planStorage';
 import { renderWithProviders } from '../testing/renderWithProviders';
 
 async function readMenu() {
@@ -12,15 +13,44 @@ function markedLinks(menu) {
 }
 
 describe('The Section Menu', () => {
-  it('offers Inicio and Entrenamientos', async () => {
+  it('offers Inicio, Entrenamientos and Mi plan', async () => {
     renderWithProviders({ path: '/' });
 
     const menu = await readMenu();
+    const links = within(menu).getAllByRole('link');
 
-    expect(within(menu).getAllByRole('link').map((link) => link.textContent)).toEqual([
-      'Inicio',
-      'Entrenamientos',
+    expect(links.map((link) => link.textContent)).toEqual(['Inicio', 'Entrenamientos', 'Mi plan']);
+    expect(within(menu).getByRole('link', { name: /mi plan/i })).toHaveAttribute('href', '/mi-plan');
+  });
+
+  it('announces zero when the plan is empty', async () => {
+    renderWithProviders({ path: '/' });
+    const menu = await readMenu();
+    expect(within(menu).getByRole('link', { name: 'Mi plan, 0 entrenamientos' })).toBeInTheDocument();
+  });
+
+  it('announces the plan count when the plan has items', async () => {
+    writePlan([
+      {
+        slug: 'carrera-suave',
+        title: 'Carrera suave',
+        durationMinutes: 30,
+        caloriesBurned: 250,
+        completed: false,
+      },
+      {
+        slug: 'hiit-express',
+        title: 'HIIT express',
+        durationMinutes: 20,
+        caloriesBurned: 260,
+        completed: false,
+      },
     ]);
+
+    cleanup();
+    renderWithProviders({ path: '/' });
+    const menu = await readMenu();
+    expect(within(menu).getByRole('link', { name: 'Mi plan, 2 entrenamientos' })).toBeInTheDocument();
   });
 
   it('marks Inicio on the home page', async () => {
@@ -48,6 +78,15 @@ describe('The Section Menu', () => {
 
     expect(marked).toHaveLength(1);
     expect(marked[0]).toHaveTextContent('Entrenamientos');
+  });
+
+  it('marks Mi plan on the mi-plan page', async () => {
+    renderWithProviders({ path: '/mi-plan' });
+
+    const marked = markedLinks(await readMenu());
+
+    expect(marked).toHaveLength(1);
+    expect(marked[0]).toHaveTextContent('Mi plan');
   });
 
   it('marks no section on an unknown address', async () => {
