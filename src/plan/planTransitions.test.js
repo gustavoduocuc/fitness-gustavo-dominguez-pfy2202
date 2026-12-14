@@ -1,4 +1,4 @@
-import { addWorkoutToPlan } from './planTransitions';
+import { addWorkoutToPlan, togglePlanItemCompleted } from './planTransitions';
 
 describe('The Plan Transitions', () => {
   it('adds a workout with completed false', () => {
@@ -39,5 +39,23 @@ describe('The Plan Transitions', () => {
     });
 
     expect(plan).toEqual([existing]);
+  });
+
+  it('toggles completed for a slug and undoes it', () => {
+    const plan = [
+      {
+        slug: 'carrera-suave',
+        title: 'Carrera suave',
+        durationMinutes: 30,
+        caloriesBurned: 250,
+        completed: false,
+      },
+    ];
+
+    const done = togglePlanItemCompleted(plan, 'carrera-suave');
+    expect(done[0].completed).toBe(true);
+
+    const undone = togglePlanItemCompleted(done, 'carrera-suave');
+    expect(undone[0].completed).toBe(false);
   });
 });

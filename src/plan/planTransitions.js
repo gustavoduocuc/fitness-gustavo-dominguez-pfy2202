@@ -16,3 +16,12 @@ export function addWorkoutToPlan(plan, workout) {
     },
   ];
 }
+
+export function togglePlanItemCompleted(plan, slug) {
+  return plan.map(function toggleItem(item) {
+    if (item.slug !== slug) {
+      return item;
+    }
+    return { ...item, completed: !item.completed };
+  });
+}
