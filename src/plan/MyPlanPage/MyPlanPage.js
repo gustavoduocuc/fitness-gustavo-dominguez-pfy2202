@@ -54,7 +54,7 @@ export function MyPlanPage() {
 
   if (plan.count === 0) {
     return (
-      <div className="flex max-w-reading flex-col gap-6">
+      <section className="flex max-w-reading flex-col gap-6">
         <PageTitle>Mi plan</PageTitle>
         <StatusMessage
           kind="empty"
@@ -62,12 +62,12 @@ export function MyPlanPage() {
           backTo="/entrenamientos"
           backLabel="Ir al catálogo"
         />
-      </div>
+      </section>
     );
   }
 
   return (
-    <div className="flex max-w-reading flex-col gap-6">
+    <section className="flex max-w-reading flex-col gap-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <PageTitle>Mi plan</PageTitle>
         <Button
@@ -85,6 +85,6 @@ export function MyPlanPage() {
           return <PlanItem key={item.slug} item={item} plan={plan} />;
         })}
       </ul>
-    </div>
+    </section>
   );
 }
