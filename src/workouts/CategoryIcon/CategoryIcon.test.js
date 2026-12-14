@@ -22,4 +22,16 @@ describe('The Category Icon', () => {
       expect(icon.querySelectorAll('path, circle').length).toBeGreaterThan(0);
     }
   );
+
+  it('falls back to the generic icon for an unknown category', () => {
+    const icon = renderIcon('yoga');
+
+    expect(icon).toHaveAttribute('data-icon', 'default');
+  });
+
+  it('applies the given class name', () => {
+    const icon = renderIcon('cardio', 'h-6 w-6');
+
+    expect(icon).toHaveClass('h-6', 'w-6');
+  });
 });
