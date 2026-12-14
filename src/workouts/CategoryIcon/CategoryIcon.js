@@ -24,6 +24,7 @@ export function CategoryIcon(props) {
 
   return (
     <svg
+      role="img"
       aria-hidden="true"
       data-icon={key}
       viewBox="0 0 24 24"
