@@ -67,6 +67,18 @@ Para desactivar la API mock al compilar, copia `.env.example` a `.env.local` y d
 - **E2E**: las specs están en `cypress/e2e/*.cy.js` y corren contra el mock MSW del navegador.
 - **Lint**: `npm run lint` debe terminar en 0. En VS Code, `.vscode/settings.json` aplica las correcciones de ESLint al guardar.
 
+## Pruebas E2E
+
+Ejecución: `npm run test:e2e` levanta el servidor en la raíz y corre Cypress sin interfaz. Para depurar, `npm run start:e2e` en una terminal y `npm run cy:open` en otra.
+
+Reglas: el backend es el mock MSW del navegador (sin `cy.intercept`), sin esperas fijas, consultas de Testing Library y specs independientes entre sí.
+
+Negative check: cada spec se prueba rompiendo la app a propósito; debe fallar por la razón esperada y volver a pasar al restaurarla.
+
+| Spec | Recorrido | Negative check |
+|---|---|---|
+| `home.cy.js` | Home: encabezado, Inicio activo, 404 y service worker | Cambiar el texto del `h1` de la Home: falla al no encontrar el encabezado "Seguimiento de entrenamientos" |
+
 ## Calidad de código
 
 Las reglas viven en `package.json` (`eslintConfig.rules`). `npm run lint` las revisa con cero advertencias permitidas.
