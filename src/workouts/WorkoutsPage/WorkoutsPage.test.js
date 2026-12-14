@@ -77,4 +77,14 @@ describe('The Workouts Page', () => {
 
     expect(await screen.findByText(/ningún entrenamiento coincide/i)).toBeInTheDocument();
   });
+
+  it('shows the icon of its category in every workout card', async () => {
+    renderPage();
+
+    const cards = await screen.findAllByRole('article');
+    const carrera = cards.find((card) => within(card).queryByRole('heading', { name: 'Carrera suave' }));
+    const fuerza = cards.find((card) => within(card).queryByRole('heading', { name: 'Fuerza full body' }));
+    expect(within(carrera).getAllByRole('img', { hidden: true })[0]).toHaveAttribute('data-icon', 'cardio');
+    expect(within(fuerza).getAllByRole('img', { hidden: true })[0]).toHaveAttribute('data-icon', 'fuerza');
+  });
 });

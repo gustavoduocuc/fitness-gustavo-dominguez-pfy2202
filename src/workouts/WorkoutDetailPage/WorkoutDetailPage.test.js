@@ -121,4 +121,14 @@ describe('The Workout Detail Page', () => {
     userEvent.click(screen.getByRole('button', { name: 'En tu plan' }));
     expect(screen.getByRole('button', { name: 'En tu plan' })).toBeDisabled();
   });
+
+  it('shows the category icon in the header next to the title', async () => {
+    renderDetail('fuerza-full-body');
+
+    await screen.findByRole('heading', { level: 1, name: 'Fuerza full body' });
+    const headerIcon = within(screen.getByRole('article')).getAllByRole('img', { hidden: true })[0];
+    expect(headerIcon).toHaveAttribute('data-icon', 'fuerza');
+    expect(headerIcon).toHaveClass('h-8', 'w-8');
+    expect(screen.getByText('fuerza')).toBeInTheDocument();
+  });
 });

@@ -34,4 +34,13 @@ describe('The Workout Card', () => {
       '/entrenamientos/carrera-suave'
     );
   });
+
+  it('shows a large category icon next to the title and the one in the badge', () => {
+    renderCard();
+
+    const icons = screen.getAllByRole('img', { hidden: true });
+    expect(icons).toHaveLength(2);
+    icons.forEach((icon) => expect(icon).toHaveAttribute('data-icon', 'cardio'));
+    expect(icons[0]).toHaveClass('h-6', 'w-6');
+  });
 });

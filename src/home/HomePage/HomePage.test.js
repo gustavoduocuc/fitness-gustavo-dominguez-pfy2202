@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { neverResponds, restFailsWith, restRespondsEmpty } from '../../mocks/scenarios';
 import { server } from '../../mocks/server';
 import { renderWithProviders } from '../../testing/renderWithProviders';
@@ -54,5 +54,14 @@ describe('The Home Page', () => {
       'href',
       '/entrenamientos'
     );
+  });
+
+  it('shows a category icon in every featured workout', async () => {
+    renderWithProviders({ path: '/' });
+
+    const cards = await screen.findAllByRole('article');
+    cards.forEach((card) => {
+      expect(within(card).getAllByRole('img', { hidden: true })[0]).toHaveAttribute('data-icon');
+    });
   });
 });
