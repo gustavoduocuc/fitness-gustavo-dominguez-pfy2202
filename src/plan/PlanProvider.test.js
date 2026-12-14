@@ -74,7 +74,7 @@ describe('The Plan Provider', () => {
   });
 
   it('restores items and completion after remount', () => {
-    const first = render(
+    const view = render(
       <PlanProvider>
         <PlanProbe />
       </PlanProvider>
@@ -84,7 +84,7 @@ describe('The Plan Provider', () => {
     userEvent.click(screen.getByRole('button', { name: 'toggle' }));
     expect(screen.getByText('Carrera suave:true')).toBeInTheDocument();
 
-    first.unmount();
+    view.unmount();
 
     render(
       <PlanProvider>
