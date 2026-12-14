@@ -67,6 +67,24 @@ Para desactivar la API mock al compilar, copia `.env.example` a `.env.local` y d
 - **E2E**: las specs están en `cypress/e2e/*.cy.js` y corren contra el mock MSW del navegador.
 - **Lint**: `npm run lint` debe terminar en 0. En VS Code, `.vscode/settings.json` aplica las correcciones de ESLint al guardar.
 
+## Calidad de código
+
+Las reglas viven en `package.json` (`eslintConfig.rules`). `npm run lint` las revisa con cero advertencias permitidas.
+
+| Regla | Qué exige |
+|---|---|
+| `eqeqeq` | Igualdad estricta. `==` convierte tipos y esconde bugs. |
+| `no-var` | Sin `var`: el enlace no se escapa del bloque. |
+| `prefer-const` | `const` cuando el enlace no se reasigna. |
+| `curly` | Llaves en cada `if`, `else`, `for`, `while` y `do`. |
+| `no-unused-vars` | Un nombre sin uso es un error. Un parámetro anterior a otro que sí se usa, y un hermano omitido al usar rest, pueden quedar sin uso. |
+| `no-console` | La consola solo para reportar un error (`console.error`). Cualquier otro uso falla la revisión. |
+| `capitalized-comments` | El primer comentario de un bloque empieza en mayúscula. La línea que sigue a otro comentario puede ir en minúscula. |
+| `react/jsx-key` | Cada elemento repetido en una lista tiene clave. |
+| `react/self-closing-comp` | Un elemento sin hijos se cierra en la misma etiqueta. |
+
+La corrección automática corre al guardar un archivo JavaScript o JavaScript React: `.vscode/settings.json` tiene `source.fixAll.eslint` en `"always"` y el workspace recomienda la extensión ESLint (`dbaeumer.vscode-eslint`). Desde la terminal, la misma corrección es `npx eslint src cypress --fix`.
+
 ## Estructura
 
 ```
@@ -87,7 +105,7 @@ cypress/      pruebas E2E
 ## Integración continua y despliegue
 
 - **Pruebas E2E** (`.github/workflows/e2e.yml`): en cada pull request y en `main` corre el lint y Cypress.
-- **Publicar sitio** (`.github/workflows/deploy.yml`): en cada push a `main` corre las pruebas con cobertura, compila y publica `build/` en la rama `gh-pages`.
+- **Publicar sitio** (`.github/workflows/deploy.yml`): en cada push a `main` revisa el estilo, corre las pruebas con cobertura, compila y publica `build/` en la rama `gh-pages`.
 
 Para que GitHub Pages sirva el sitio, después del primer despliegue hay que ir a *Settings → Pages* y elegir *Deploy from a branch* con la rama `gh-pages` y la carpeta `/ (root)`.
 
