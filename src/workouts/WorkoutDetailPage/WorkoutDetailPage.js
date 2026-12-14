@@ -1,4 +1,5 @@
 import { useParams } from 'react-router';
+import { AddToPlanButton } from '../../plan/AddToPlanButton/AddToPlanButton';
 import { PageTitle } from '../../ui/PageTitle/PageTitle';
 import { StatTile } from '../../ui/StatTile/StatTile';
 import { StatusMessage } from '../../ui/StatusMessage/StatusMessage';
@@ -10,6 +11,7 @@ import { useWorkoutDetail } from '../useWorkoutDetail';
 
 function WorkoutDetailContent(props) {
   const workout = props.workout;
+  const slug = props.slug;
 
   return (
     <article className="flex max-w-reading flex-col gap-6">
@@ -17,6 +19,9 @@ function WorkoutDetailContent(props) {
         <PageTitle>{workout.title}</PageTitle>
         <div className="flex flex-wrap items-center gap-2">
           <CategoryBadge category={workout.category} />
+        </div>
+        <div>
+          <AddToPlanButton workout={workout} slug={slug} />
         </div>
       </header>
       <dl className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2">
@@ -55,5 +60,5 @@ export function WorkoutDetailPage() {
       />
     );
   }
-  return <WorkoutDetailContent workout={detail.workout} />;
+  return <WorkoutDetailContent workout={detail.workout} slug={params.slug} />;
 }
