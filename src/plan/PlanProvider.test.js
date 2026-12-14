@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { PlanProvider } from './PlanProvider';
 import { usePlan } from './usePlan';
+import { PLAN_STORAGE_KEY } from './planStorage';
 
 function PlanProbe() {
   const plan = usePlan();
@@ -44,8 +45,7 @@ function PlanProbe() {
 }
 
 describe('The Plan Provider', () => {
-  it('starts empty and updates items after addWorkout', async () => {
-    const user = userEvent.setup();
+  it('starts empty and updates items after addWorkout', () => {
     render(
       <PlanProvider>
         <PlanProbe />
@@ -55,10 +55,58 @@ describe('The Plan Provider', () => {
     expect(screen.getByText('count:0')).toBeInTheDocument();
     expect(screen.getByText('has:false')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'add' }));
+    userEvent.click(screen.getByRole('button', { name: 'add' }));
 
     expect(screen.getByText('count:1')).toBeInTheDocument();
     expect(screen.getByText('has:true')).toBeInTheDocument();
     expect(screen.getByText('Carrera suave:false')).toBeInTheDocument();
+  });
+
+  it('throws when usePlan is used outside the provider', () => {
+    function Broken() {
+      usePlan();
+      return null;
+    }
+
+    expect(function renderBroken() {
+      render(<Broken />);
+    }).toThrow('usePlan debe usarse dentro de PlanProvider');
+  });
+
+  it('restores items and completion after remount', () => {
+    const first = render(
+      <PlanProvider>
+        <PlanProbe />
+      </PlanProvider>
+    );
+
+    userEvent.click(screen.getByRole('button', { name: 'add' }));
+    userEvent.click(screen.getByRole('button', { name: 'toggle' }));
+    expect(screen.getByText('Carrera suave:true')).toBeInTheDocument();
+
+    first.unmount();
+
+    render(
+      <PlanProvider>
+        <PlanProbe />
+      </PlanProvider>
+    );
+
+    expect(screen.getByText('count:1')).toBeInTheDocument();
+    expect(screen.getByText('Carrera suave:true')).toBeInTheDocument();
+  });
+
+  it('starts empty when localStorage is corrupt', () => {
+    localStorage.setItem(PLAN_STORAGE_KEY, '{broken');
+
+    render(
+      <PlanProvider>
+        <PlanProbe />
+      </PlanProvider>
+    );
+
+    expect(screen.getByText('count:0')).toBeInTheDocument();
+    userEvent.click(screen.getByRole('button', { name: 'add' }));
+    expect(screen.getByText('count:1')).toBeInTheDocument();
   });
 });
