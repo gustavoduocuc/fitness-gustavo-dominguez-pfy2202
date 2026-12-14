@@ -35,4 +35,13 @@ describe('The Navigation journey', () => {
     cy.location('pathname').should('eq', '/entrenamientos/fuerza-full-body');
     cy.findByRole('heading', { level: 1, name: 'Fuerza full body' }).should('be.visible');
   });
+
+  it('opens a workout detail from its direct address', () => {
+    cy.visit('/entrenamientos/hiit-express');
+
+    cy.findByRole('heading', { level: 1, name: 'HIIT express' }).should('be.visible');
+    cy.findByRole('navigation', { name: 'Secciones' })
+      .findByRole('link', { name: 'Entrenamientos' })
+      .should('have.attr', 'aria-current', 'page');
+  });
 });
