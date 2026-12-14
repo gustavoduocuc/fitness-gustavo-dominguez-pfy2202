@@ -9,3 +9,9 @@ describe('The category icon key', () => {
     expect(getCategoryIconKey(category)).toBe(category.toLowerCase());
   });
 });
+
+describe('The category icon key fallback', () => {
+  it.each(['yoga', '', undefined, null])('falls back to default for %p', (category) => {
+    expect(getCategoryIconKey(category)).toBe('default');
+  });
+});
