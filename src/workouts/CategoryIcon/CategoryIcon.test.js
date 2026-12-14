@@ -12,4 +12,14 @@ describe('The Category Icon', () => {
 
     expect(icon).toHaveAttribute('aria-hidden', 'true');
   });
+
+  it.each(['cardio', 'fuerza', 'flexibilidad', 'hiit', 'movilidad'])(
+    'draws its own glyph for %s',
+    (category) => {
+      const icon = renderIcon(category);
+
+      expect(icon).toHaveAttribute('data-icon', category);
+      expect(icon.querySelectorAll('path, circle').length).toBeGreaterThan(0);
+    }
+  );
 });
