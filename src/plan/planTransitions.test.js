@@ -64,6 +64,30 @@ describe('The Plan Transitions', () => {
     expect(undone[0].completed).toBe(false);
   });
 
+  it('keeps the other item unchanged when one workout is completed', () => {
+    const plan = [
+      {
+        slug: 'carrera-suave',
+        title: 'Carrera suave',
+        durationMinutes: 30,
+        caloriesBurned: 250,
+        completed: false,
+      },
+      {
+        slug: 'hiit-express',
+        title: 'HIIT express',
+        durationMinutes: 20,
+        caloriesBurned: 260,
+        completed: true,
+      },
+    ];
+
+    const next = togglePlanItemCompleted(plan, 'carrera-suave');
+
+    expect(next[1]).toEqual(plan[1]);
+    expect(next[0].completed).toBe(true);
+  });
+
   it('removes only the item with the given slug', () => {
     const plan = [
       {
